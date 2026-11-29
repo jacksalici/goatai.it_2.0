@@ -26,7 +26,7 @@ export default function TeamPage() {
       <section className="shell grid gap-x-6 gap-y-12 pb-17 sm:grid-cols-2 sm:pb-24 md:grid-cols-3">
         {team.map((member, index) => (
           <article key={`${member.role}-${index}`}>
-            <div className="relative aspect-4/5 overflow-hidden rounded-[20px] bg-periwinkle">
+            <div className="relative aspect-4/5 overflow-hidden rounded-[20px] bg-lilac">
               {member.image ? (
                 <Image
                   src={member.image}
@@ -38,31 +38,31 @@ export default function TeamPage() {
               ) : (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 m-auto size-1/2 bg-foreground/15 mask-[url(/pictogram.svg)] mask-contain mask-center mask-no-repeat"
+                  className="absolute inset-0 m-auto size-1/2 bg-foreground/15 mask-[url(/brand/goatai-pictogram.svg)] mask-contain mask-center mask-no-repeat"
                 />
               )}
             </div>
-            <h2 className="mt-4.5 font-semibold tracking-[-0.03em] text-[26px] leading-[1.2]">
+            <h2 className="mt-4.5 font-bold heading-36pt text-[26px] leading-[1.2]">
               {member.name}
             </h2>
-            <p className="mt-1 text-sm font-medium text-brand">{member.role}</p>
-            <p className="mt-2.5 leading-normal text-muted-foreground">{member.bio}</p>
+            <p className="mt-1 text-sm font-medium">{member.role}</p>
+            <p className="mt-2.5 leading-normal">{member.bio}</p>
           </article>
         ))}
       </section>
 
       <section className="shell pb-17 sm:pb-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-periwinkle/40 p-8 sm:flex-row sm:items-center sm:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-foreground p-8 text-background sm:flex-row sm:items-center sm:p-12">
           <div>
-            <p className="font-semibold tracking-[-0.03em] text-[32px] leading-[1.15]">
+            <p className="font-bold heading-36pt text-[32px] leading-[1.15]">
               Join <em>the herd.</em>
             </p>
-            <p className="mt-2 max-w-130 text-muted-foreground">
+            <p className="mt-2 max-w-130">
               We're always happy to hear from people who love computer vision and want
               to see it out in the world. Send us a few lines and your CV.
             </p>
           </div>
-          <Button asChild size="lg">
+          <Button asChild size="lg" variant="secondary">
             <a href={`mailto:${contact.email}?subject=Joining%20the%20herd`}>
               Write to us
             </a>

@@ -27,6 +27,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-brand: var(--brand);
+  --color-highlight: var(--highlight);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -50,9 +51,12 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --color-ink: var(--ink);
+  --color-sand: var(--sand);
   --color-blue: var(--blue);
   --color-coral: var(--coral);
-  --color-periwinkle: var(--periwinkle);
+  --color-lilac: var(--lilac);
+  --color-yellow: var(--yellow);
 }
 
 @utility shell {
@@ -69,7 +73,7 @@
 
 /*
  * Aurora glow — the brandbook's "on Ink" version of the aurora gradient:
- * a soft periwinkle/blue core with a coral lobe. Use on Ink surfaces only,
+ * a soft lilac/blue core with a coral lobe. Use on Ink surfaces only,
  * behind headlines, never behind small text. Move it with --glow-x / --glow-y.
  */
 @utility aurora-glow {
@@ -81,7 +85,7 @@
     ),
     radial-gradient(
       ellipse 34% 52% at var(--glow-x, 50%) var(--glow-y, 40%),
-      color-mix(in oklab, var(--periwinkle) 70%, transparent),
+      color-mix(in oklab, var(--lilac) 70%, transparent),
       color-mix(in oklab, var(--blue) 30%, transparent) 50%,
       transparent 100%
     );
@@ -89,10 +93,10 @@
 }
 
 /*
- * Aurora orbs — the circular variant of the aurora glow: a large periwinkle
+ * Aurora orbs — the circular variant of the aurora glow: a large lilac
  * orb with a smaller coral orb down and to its right, no blue. Use on Ink
  * surfaces only, behind headlines. Move it with --glow-x / --glow-y (the
- * periwinkle centre); the coral orb follows.
+ * lilac centre); the coral orb follows.
  */
 @utility aurora-orbs {
   background-image:
@@ -104,39 +108,69 @@
     ),
     radial-gradient(
       circle min(440px, 62vw) at var(--glow-x, 50%) var(--glow-y, 40%),
-      color-mix(in oklab, var(--periwinkle) 60%, transparent),
+      color-mix(in oklab, var(--lilac) 60%, transparent),
       transparent 100%
     );
   background-repeat: no-repeat;
 }
 
+/*
+ * Focus ring — a two-tone ring with no accent: an Ink outline around a thin
+ * Paper band. On Paper and Sand the Ink outline carries it (14:1, 12.8:1); on
+ * Ink surfaces the Paper band does, so one ring works everywhere and passes the
+ * 3:1 WCAG asks of focus indicators.
+ */
+@utility focus-ring {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+/*
+ * Headings at a fixed optical size: DM Sans's display cut (opsz 36, of 9–40),
+ * whatever the font size. Every other text is pinned to opsz 14 on body. No font-family
+ * here: it is inherited, and the serif press names must keep theirs.
+ */
+@utility heading-36pt {
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 36;
+}
+
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  :focus-visible {
+    @apply focus-ring;
   }
   html {
     @apply scroll-smooth motion-reduce:scroll-auto;
   }
   body {
     @apply min-w-80 bg-background font-sans text-foreground antialiased;
+    /* The served font's own default is opsz 9: pin text to 14, the cut used before the axis was loaded. */
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 14;
   }
+  /* Selection is a Highlight mark behind the text (Ink on Highlight: 13.3:1). */
   ::selection {
-    background-color: var(--periwinkle);
+    background-color: var(--highlight);
     color: var(--ink);
   }
   /* Newsreader Italic is the accent voice: one phrase, never a paragraph. */
+  /*
+   * Always 1.1x the surrounding DM Sans, to match x-heights: Newsreader
+   * Italic's is 0.4505 em, DM Sans's 0.4960 em at opsz 36 (headings) and
+   * 0.5035 em at opsz 14 (text), i.e. ratios of 1.10 and 1.12.
+   */
   em {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.015em;
-  }
-  :is(h1, h3) em {
-    font-size: 1.07em; /* optical match to DM Sans x-height */
+    font-size: 1.1em;
   }
   /* h2s stay in a single font: the accent is reserved for h1 titles. */
   h2 em {
     font: inherit;
-    letter-spacing: inherit;
   }
   button:not(:disabled) {
     @apply cursor-pointer;

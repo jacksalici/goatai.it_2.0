@@ -9,7 +9,7 @@ import { publications, researchAreas } from "@/lib/research";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "GoatAI's research in computer vision, human behavior understanding and synthetic data.",
+    "GoatAI's research in computer vision, human behaviour understanding and synthetic data.",
 };
 
 export default function ResearchPage() {
@@ -27,18 +27,16 @@ export default function ResearchPage() {
       />
 
       <section className="shell pb-17 sm:pb-24">
-        <div className="grid gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2">
+        <div className="grid gap-1.5 overflow-hidden rounded-3xl sm:grid-cols-2">
           {researchAreas.map((area, index) => (
-            <div key={area.title} className="bg-background p-6 sm:p-8">
-              <span className="font-serif text-lg text-muted-foreground italic">
+            <div key={area.title} className="bg-card p-6 sm:p-8">
+              <span className="font-serif text-lg italic">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h2 className="mt-6 mb-2.5 text-xl font-semibold tracking-[-0.2px]">
+              <h2 className="mt-6 mb-2.5 text-xl font-bold heading-36pt">
                 {area.title}
               </h2>
-              <p className="max-w-100 leading-normal text-muted-foreground">
-                {area.body}
-              </p>
+              <p className="max-w-100 leading-normal">{area.body}</p>
             </div>
           ))}
         </div>
@@ -64,13 +62,11 @@ export default function ResearchPage() {
                     : {})}
                   className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-6 gap-y-2 py-6 sm:grid-cols-[64px_1fr_120px_110px]"
                 >
-                  <span className="font-serif text-lg text-muted-foreground italic">
-                    {item.year}
-                  </span>
-                  <span className="text-lg leading-[1.3] font-medium tracking-[-0.02em] sm:col-start-2 sm:row-start-1 sm:text-xl">
+                  <span className="font-serif text-lg italic">{item.year}</span>
+                  <span className="text-lg leading-[1.3] font-medium sm:col-start-2 sm:row-start-1 sm:text-xl">
                     {item.title}
                   </span>
-                  <span className="col-start-2 text-sm text-muted-foreground sm:col-start-3 sm:row-start-1">
+                  <span className="col-start-2 text-sm sm:col-start-3 sm:row-start-1">
                     {item.venue}
                   </span>
                   <span className="col-start-3 row-start-1 flex items-center justify-end gap-2 sm:col-start-4">

@@ -29,14 +29,14 @@ export default function CaseStudiesPage() {
         {caseStudies.map((study, index) => (
           <article
             key={study.slug}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border bg-background transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5"
+            className="group relative flex flex-col overflow-hidden rounded-3xl bg-card transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5"
           >
             <div className="p-6 sm:p-7.5">
-              <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <div className="flex items-center justify-between text-sm">
                 {study.sector}
                 <ArrowUpRight className="size-5 -translate-x-1 translate-y-1 text-foreground opacity-0 transition duration-300 group-hover:translate-0 group-hover:opacity-100" />
               </div>
-              <h2 className="mt-6 mb-3.5 font-semibold tracking-[-0.03em] text-[28px] leading-[1.15]">
+              <h2 className="mt-6 mb-3.5 font-bold heading-36pt text-[28px] leading-[1.15]">
                 <Link
                   href={`/case-studies/${study.slug}`}
                   className="after:absolute after:inset-0"
@@ -44,11 +44,11 @@ export default function CaseStudiesPage() {
                   {study.title}
                 </Link>
               </h2>
-              <p className="leading-normal text-muted-foreground">{study.summary}</p>
-              <p className="mt-6 font-semibold tracking-[-0.03em] text-3xl">
+              <p className="leading-normal">{study.summary}</p>
+              <p className="mt-6 font-bold heading-36pt text-3xl">
                 {study.metrics[0].value}
               </p>
-              <p className="text-sm text-muted-foreground">{study.metrics[0].label}</p>
+              <p className="text-sm">{study.metrics[0].label}</p>
             </div>
             <ServiceArt
               name={arts[index % arts.length]}

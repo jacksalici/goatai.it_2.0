@@ -27,7 +27,7 @@ export default async function PostPage({ params }: Props) {
       <header className="shell max-w-190 pt-12 sm:pt-16">
         <Link
           href="/blog"
-          className="group mb-10 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-brand"
+          className="group mb-10 inline-flex items-center gap-2 text-sm decoration-1 underline-offset-4 hover:underline"
         >
           <ArrowLeft
             className="size-4 transition-transform group-hover:-translate-x-1"
@@ -39,19 +39,17 @@ export default async function PostPage({ params }: Props) {
           <Badge variant="secondary" className="px-2.5 py-1 text-[13px]">
             {post.tag}
           </Badge>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm">
             <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.meta}
           </p>
         </div>
-        <h1 className="mt-6 text-balance font-semibold tracking-[-0.03em] text-[40px] leading-[1.1] sm:text-[clamp(44px,5vw,60px)]">
+        <h1 className="mt-6 text-balance font-medium heading-36pt text-[40px] leading-[1.1] sm:text-[clamp(44px,5vw,60px)]">
           {post.title}
         </h1>
-        <p className="mt-6 text-lg leading-normal text-muted-foreground">
-          {post.excerpt}
-        </p>
+        <p className="mt-6 text-lg leading-normal">{post.excerpt}</p>
       </header>
 
-      <div className="shell relative my-12 h-70 max-w-250 overflow-hidden rounded-3xl bg-periwinkle sm:h-105">
+      <div className="shell relative my-12 h-70 max-w-250 overflow-hidden rounded-3xl bg-lilac sm:h-105">
         <PlaceholderArt />
       </div>
 

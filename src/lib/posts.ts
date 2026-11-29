@@ -29,7 +29,7 @@ export const posts: Post[] = [
   },
   {
     slug: "reading-behavior-when-half-is-hidden",
-    title: "Reading human behavior, even when half of it is hidden",
+    title: "Reading human behaviour, even when half of it is hidden",
     tag: "Research",
     date: "2026-08-21",
     meta: "TOMM 2022 · Occlusion",

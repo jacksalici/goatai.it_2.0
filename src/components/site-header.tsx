@@ -23,7 +23,7 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          "absolute inset-x-0 top-19 flex-col rounded-2xl border bg-card p-3 shadow-xl shadow-foreground/10",
+          "absolute inset-x-0 top-19 flex-col rounded-2xl bg-card p-3 shadow-xl shadow-foreground/10",
           "md:static md:ml-auto md:flex md:flex-row md:gap-9 md:border-0 md:bg-transparent md:p-0 md:shadow-none",
           open ? "flex" : "hidden",
         )}
@@ -37,8 +37,8 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "px-2.5 py-3 text-sm transition-colors hover:text-brand md:p-0",
-                active && "text-brand",
+                "px-2.5 py-3 text-sm decoration-1 underline-offset-4 hover:underline md:p-0",
+                active && "underline",
               )}
             >
               {link.label}

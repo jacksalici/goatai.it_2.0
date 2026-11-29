@@ -7,15 +7,13 @@ export function Hero() {
   return (
     <>
       <section className="shell pt-12 pb-10 text-center sm:pt-16 sm:pb-13">
-        <h1 className="leading-[1.03] tracking-[-0.035em] sm:leading-[0.98]">
-          <span className="block text-[42px] font-medium sm:text-[clamp(52px,6.1vw,88px)]">
+        <h1 className="text-[42px] leading-[1.03] sm:text-[clamp(52px,6.1vw,88px)] sm:leading-[0.98]">
+          <span className="block font-medium heading-36pt">
             Artificial Intelligence,
           </span>
-          <em className="mt-1 block text-[46px] sm:mt-0 sm:text-[clamp(56px,6.5vw,94px)]">
-            powered by humans.
-          </em>
+          <em className="mt-1 block sm:mt-0">powered by humans.</em>
         </h1>
-        <p className="mt-7 px-2.5 text-base leading-normal text-muted-foreground sm:text-[17px]">
+        <p className="mt-7 px-2.5 text-base leading-normal sm:text-[17px]">
           Born in a university lab in Modena, we build AI and computer vision tailored
           to your needs.
         </p>

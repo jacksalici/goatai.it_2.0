@@ -18,7 +18,7 @@ export function PlaceholderArt() {
 export function PostCard({ post, className }: { post: Post; className?: string }) {
   return (
     <article className={cn("group relative min-w-0", className)}>
-      <div className="relative h-55 overflow-hidden rounded-[20px] bg-periwinkle sm:h-60">
+      <div className="relative h-55 overflow-hidden rounded-[20px] bg-lilac sm:h-60">
         {post.image ? (
           <Image
             src={post.image}
@@ -35,9 +35,9 @@ export function PostCard({ post, className }: { post: Post; className?: string }
         <Badge variant="secondary" className="px-2.5 py-1 text-[13px]">
           {post.tag}
         </Badge>
-        <p className="text-sm text-muted-foreground">{post.meta}</p>
+        <p className="text-sm">{post.meta}</p>
       </div>
-      <h3 className="mt-4 font-semibold tracking-[-0.03em] text-[26px] leading-[1.2] transition-colors group-hover:text-brand">
+      <h3 className="mt-4 font-bold heading-36pt text-[26px] leading-[1.2] decoration-1 underline-offset-4 group-hover:underline">
         <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
           {post.title}
         </Link>

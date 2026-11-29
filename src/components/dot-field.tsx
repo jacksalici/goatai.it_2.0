@@ -115,7 +115,7 @@ const blobs = [
     k: 1.3,
   },
   {
-    color: "periwinkle",
+    color: "lilac",
     x: 0.9,
     y: 0.18,
     ax: 0.05,
@@ -135,7 +135,7 @@ const blobs = [
     k: 1.2,
   },
   {
-    color: "periwinkle",
+    color: "lilac",
     x: 0.62,
     y: 0.88,
     ax: 0.12,

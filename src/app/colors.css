@@ -1,26 +1,31 @@
 /*
  * GoatAI color palette — the only place colors are defined.
- * Edit the swatches below; everything else references them.
+ * Values from the Brand Guidelines v0.3 (2026). Edit the swatches below;
+ * everything else references them. Rules of use: docs/colors.md.
  */
 :root {
-  /* Neutrals */
-  --ink: #292720;
-  --slate: #70716d;
-  --stone: #9e9d92;
-  --sand: #dcd9d0;
-  --paper: #f9f9f5;
+  /* Neutrals: ~80% of every layout */
+  --night: #131511; /* Darker Ink for full-bleed backgrounds */
+  --ink: #2b2b26;
+  --slate: #565650;
+  --stone: #dedccf;
+  --sand: #f3f3ec;
+  --paper: #fdfdfb;
 
-  /* Accents */
-  --blue: #3a6ea5;
-  --coral: #e86b49;
-  --periwinkle: #a6b4f3;
+  /* Accents: Tech Blue leads, Livin' Coral and Creative Lilac support */
+  --blue: #5282d7;
+  --coral: #f1676c;
+  --lilac: #b2a3fd;
+
+  /* High Yellow: ~4% of a layout, never as text color or large fill on Paper */
+  --yellow: #f5f9a7;
 }
 
 /* shadcn/ui tokens — light */
 :root {
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: var(--paper);
+  --card: var(--sand);
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
@@ -30,17 +35,18 @@
   --secondary-foreground: var(--ink);
   --muted: var(--sand);
   --muted-foreground: var(--slate);
-  --subtle-foreground: var(--stone);
+  --subtle-foreground: var(--slate);
   --accent: var(--sand);
   --accent-foreground: var(--ink);
   --brand: var(--blue);
+  --highlight: var(--yellow);
   --destructive: var(--coral);
-  --border: var(--sand);
-  --input: var(--sand);
-  --ring: var(--blue);
+  --border: var(--stone);
+  --input: var(--stone);
+  --ring: var(--ink);
   --chart-1: var(--blue);
   --chart-2: var(--coral);
-  --chart-3: var(--periwinkle);
+  --chart-3: var(--lilac);
   --chart-4: var(--slate);
   --chart-5: var(--stone);
   --radius: 0.625rem;
@@ -50,8 +56,8 @@
   --sidebar-primary-foreground: var(--paper);
   --sidebar-accent: var(--sand);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--sand);
-  --sidebar-ring: var(--blue);
+  --sidebar-border: var(--stone);
+  --sidebar-ring: var(--ink);
 }
 
 /* shadcn/ui tokens — dark */
@@ -73,7 +79,7 @@
   --accent-foreground: var(--paper);
   --border: color-mix(in srgb, var(--paper) 10%, transparent);
   --input: color-mix(in srgb, var(--paper) 15%, transparent);
-  --ring: var(--slate);
+  --ring: var(--ink);
   --sidebar: var(--ink);
   --sidebar-foreground: var(--paper);
   --sidebar-primary: var(--blue);
@@ -81,5 +87,5 @@
   --sidebar-accent: var(--slate);
   --sidebar-accent-foreground: var(--paper);
   --sidebar-border: color-mix(in srgb, var(--paper) 10%, transparent);
-  --sidebar-ring: var(--slate);
+  --sidebar-ring: var(--ink);
 }
