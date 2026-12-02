@@ -15,7 +15,11 @@ Each doc explains **what** an element is, **why** it looks and behaves the way i
 | [Tone of voice](tone-of-voice.md) | How GoatAI writes: principles, the writing checklist (British spelling, no hype) and examples                                                                                                                               |
 | [Journey](journey.md)             | The home page below the hero: the Belief statement with its Highlight mark, and the scroll-filled "How we work" trail with its stations, fork and illustrations                                                             |
 | [Motion](motion.md)               | Scroll reveals built on Motion: `MotionProvider`, `Reveal`, sequencing with `index`, reduced motion                                                                                                                         |
-| [Team card](team-card.md) | A person on the Team page: portrait, name, role and socials, with the spray-paint hover that sprays a graffiti overlay, swaps the name for the nickname and reveals a fun bio |
+| [Team card](team-card.md)         | A person on the Team page: a card that flips in 3D on hover, with portrait, name and role on the front and a boomerang clip, nickname, fun bio and socials on the back                                                      |
+
+Reusable agent prompts live in [prompts/](prompts/):
+
+- [Avatar video](prompts/avatar-video.md): turns a raw clip into a team card's hover boomerang.
 
 ## Conventions
 

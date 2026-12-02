@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Reveal } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { TeamCard } from "@/components/team-card";
 import { Button } from "@/components/ui/button";
@@ -23,9 +24,11 @@ export default function TeamPage() {
         intro="Researchers, engineers and a few people who make sure the researchers and engineers talk to clients. When you work with GoatAI, you work directly with the people who build it."
       />
 
-      <section className="shell grid gap-x-12 gap-y-12 pb-17 sm:gap-y-16 sm:pb-24 md:grid-cols-2">
+      <section className="shell grid gap-4 pb-17 sm:grid-cols-2 sm:gap-6 sm:pb-24 lg:grid-cols-3">
         {team.map((member, index) => (
-          <TeamCard key={`${member.role}-${index}`} member={member} />
+          <Reveal key={`${member.role}-${index}`} index={index % 3}>
+            <TeamCard member={member} />
+          </Reveal>
         ))}
       </section>
 

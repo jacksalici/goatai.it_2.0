@@ -2,212 +2,172 @@
 
 import { Globe, Mail } from "lucide-react";
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Member, SocialKind } from "@/lib/team";
 
 /*
- * Team card: portrait on the left, name / role / socials on the right.
- * While the card is active (hover, keyboard focus, or a tap on touch screens)
- * the name's letters blow away and the nickname lands in their place, letter by
- * letter, with a coral underline swoosh; the funny bio blurs in under the role,
- * word by word; and a graffiti overlay is spray-painted over the portrait
- * (see SprayAvatar).
+ * Team card: a vertical Sand card that flips over in 3D. A click or tap flips
+ * it (Enter or Space from the keyboard); resting the mouse on it for HOLD_MS
+ * flips it too, while a Stone bar fills along the bottom to show it coming.
+ * Front: square portrait, name, role and social links. Back: the boomerang
+ * clip (see Avatar), the nickname, the fun bio and the same links. The hidden
+ * face is `inert`, so focus and screen readers only ever reach the face on show.
  */
 export function TeamCard({ member }: { member: Member }) {
   const [active, setActive] = useState(false);
-  const pointer = useRef("mouse");
-  const playful = Boolean(member.overlay || member.nickname || member.funBio);
+  const [holding, setHolding] = useState(false);
+  const holdTimer = useRef<number | undefined>(undefined);
+  const playful = Boolean(member.video || member.nickname || member.funBio);
+
+  const stopHold = () => {
+    window.clearTimeout(holdTimer.current);
+    setHolding(false);
+  };
+  const toggle = () => {
+    stopHold();
+    setActive((a) => !a);
+  };
+
+  useEffect(() => () => window.clearTimeout(holdTimer.current), []);
 
   return (
     <article
       data-active={active || undefined}
       tabIndex={playful ? 0 : undefined}
-      onPointerDown={(e) => (pointer.current = e.pointerType)}
-      onPointerEnter={(e) => playful && e.pointerType === "mouse" && setActive(true)}
-      onPointerLeave={(e) => playful && e.pointerType === "mouse" && setActive(false)}
-      // Touch and pen have no hover: a tap toggles the card instead.
-      onClick={() => playful && pointer.current !== "mouse" && setActive((a) => !a)}
-      onFocus={(e) => playful && e.target.matches(":focus-visible") && setActive(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(false);
+      // Only a mouse rests on a card; touch and pen flip it with a tap.
+      onPointerEnter={(e) => {
+        if (!playful || e.pointerType !== "mouse" || active) return;
+        setHolding(true);
+        holdTimer.current = window.setTimeout(() => {
+          setHolding(false);
+          setActive(true);
+        }, HOLD_MS);
       }}
-      className="group flex gap-5 rounded-3xl sm:gap-7 outline-none focus-visible:focus-ring"
+      onPointerLeave={(e) => {
+        if (!playful || e.pointerType !== "mouse") return;
+        stopHold();
+        setActive(false);
+      }}
+      onClick={() => playful && toggle()}
+      onKeyDown={(e) => {
+        if (!playful || e.target !== e.currentTarget) return;
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        toggle();
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          stopHold();
+          setActive(false);
+        }
+      }}
+      className={`group h-full rounded-3xl outline-none perspective-distant focus-visible:focus-ring ${
+        playful ? "cursor-pointer" : ""
+      }`}
     >
-      <SprayAvatar
-        image={member.image}
-        overlay={member.overlay}
-        alt={member.name}
-        active={active}
-      />
+      {/* Both faces share one grid cell: the card is as tall as the taller face. */}
+      <div className={`grid h-full ${playful ? flipper : ""}`}>
+        <div inert={active} className={`${face} ${playful ? front : ""}`}>
+          {playful && (
+            <span
+              aria-hidden="true"
+              className={`absolute inset-x-0 bottom-0 h-1 origin-left bg-stone ${
+                holding ? "scale-x-100 transition-[scale] ease-linear" : "scale-x-0"
+              }`}
+              style={holding ? { transitionDuration: `${HOLD_MS}ms` } : undefined}
+            />
+          )}
+          <Avatar image={member.image} alt={member.name} />
+          <div className="flex flex-1 flex-col px-2 pt-4 pb-1">
+            <h2 className={title}>
+              {member.name}
+              {member.nickname && (
+                <span className="sr-only">, aka {member.nickname}</span>
+              )}
+            </h2>
+            <p className="mt-1 text-sm font-medium sm:text-base">{member.role}</p>
+            <Socials member={member} />
+          </div>
+        </div>
 
-      <div className="flex min-w-0 flex-1 flex-col py-1">
-        <h2 className="font-semibold tracking-[-0.03em] text-[22px] leading-[1.2] sm:text-[26px]">
-          <span className="sr-only">
-            {member.name}
-            {member.nickname && `, aka ${member.nickname}`}
-          </span>
-          {/* Name and nickname share one cell: the name's letters blow away, the nickname's land like paint splats. */}
-          <span aria-hidden="true" className="grid">
-            <span className="col-start-1 row-start-1">
-              <Letters
-                text={member.name}
-                className={member.nickname ? nameLetter : "inline-block"}
-              />
-            </span>
-            {member.nickname && (
-              <span
-                className="relative col-start-1 row-start-1 justify-self-start text-brand"
-                style={{ "--n": member.nickname.length } as React.CSSProperties}
-              >
-                <Letters text={member.nickname} className={nickLetter} />
-                <svg
-                  viewBox="0 0 100 10"
-                  preserveAspectRatio="none"
-                  className="absolute -bottom-2 -left-1 h-2.5 w-[calc(100%+12px)] overflow-visible"
-                >
-                  <path
-                    d="M2 7 Q40 1 98 4"
-                    pathLength={1}
-                    fill="none"
-                    stroke="var(--coral)"
-                    strokeWidth={3}
-                    strokeLinecap="round"
-                    vectorEffect="non-scaling-stroke"
-                    className={swoosh}
-                  />
-                </svg>
-              </span>
-            )}
-          </span>
-        </h2>
-
-        <p className="mt-1 text-sm font-medium text-brand sm:text-base">
-          {member.role}
-        </p>
-
-        {member.funBio && (
-          <p className="mt-3 text-base leading-snug text-muted-foreground">
-            {member.funBio.split(" ").map((word, i) => (
-              <Fragment key={i}>
-                {i > 0 && " "}
-                <span className={bioWord} style={{ "--i": i } as React.CSSProperties}>
-                  {word}
-                </span>
-              </Fragment>
-            ))}
-          </p>
-        )}
-
-        {member.socials && member.socials.length > 0 && (
-          <ul className="mt-auto flex gap-3 pt-3">
-            {member.socials.map((social) => (
-              <li key={social.href}>
-                <a
-                  href={social.href}
-                  target={social.kind === "email" ? undefined : "_blank"}
-                  rel="noreferrer"
-                  aria-label={`${member.name} on ${socialLabels[social.kind]}`}
-                  onClick={(e) => e.stopPropagation()}
-                  className="block text-subtle-foreground transition-colors hover:text-brand"
-                >
-                  <SocialIcon kind={social.kind} />
-                </a>
-              </li>
-            ))}
-          </ul>
+        {playful && (
+          <div inert={!active} className={`${face} ${back}`}>
+            <Avatar image={member.image} video={member.video} active={active} />
+            <div className="flex flex-1 flex-col px-2 pt-4 pb-1">
+              <p aria-hidden="true" className={title}>
+                {member.nickname ?? member.name}
+              </p>
+              {member.funBio && (
+                <p className="mt-1 text-base leading-snug">{member.funBio}</p>
+              )}
+              <Socials member={member} />
+            </div>
+          </div>
         )}
       </div>
     </article>
   );
 }
 
-/* ------------------------------------------------------------ text swap */
+/* ------------------------------------------------------------------ flip */
+
+/** How long the mouse rests on a card before it flips, in ms. */
+const HOLD_MS = 1000;
+
+/** Length of the turn, in ms: keep in step with `duration-1000` in `flipper`. */
+const FLIP_MS = 1000;
 
 /*
- * Every letter / word carries its index in --i, so one class staggers them.
- * Each class has two delays: the base one runs when the card goes back to
- * rest, the group-data-active one when it turns active. The name leaves first
- * and comes back last; the nickname, swoosh and bio do the opposite.
+ * The flipper turns half a turn around the vertical axis; each face hides its
+ * back side, and the back face starts turned away, so it shows once the card
+ * has flipped. An ease-in-out makes the turn start and land softly.
+ * With reduced motion nothing turns: the faces cross-fade instead.
  */
-const nameLetter =
-  "inline-block transition-[opacity,translate,filter] duration-300 ease-out [transition-delay:calc(160ms+var(--i)*22ms)] group-data-active:-translate-y-3 group-data-active:opacity-0 group-data-active:blur-[3px] group-data-active:[transition-delay:calc(var(--i)*18ms)] motion-reduce:transition-opacity";
+const flipper =
+  "transform-3d transition-transform duration-1000 ease-[cubic-bezier(.65,0,.35,1)] group-data-active:rotate-y-180 motion-reduce:transition-none motion-reduce:group-data-active:rotate-y-0";
 
-const nickLetter =
-  "inline-block translate-y-3 scale-160 rotate-[calc(var(--r)*1deg)] opacity-0 blur-[4px] transition-[opacity,translate,rotate,scale,filter] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] [transition-delay:calc(var(--i)*12ms)] group-data-active:translate-y-0 group-data-active:scale-100 group-data-active:rotate-0 group-data-active:opacity-100 group-data-active:blur-[0px] group-data-active:[transition-delay:calc(140ms+var(--i)*55ms)] motion-reduce:transition-opacity";
+const face =
+  "relative col-start-1 row-start-1 flex flex-col overflow-hidden rounded-3xl bg-card p-3 backface-hidden";
 
-const swoosh =
-  "[stroke-dasharray:1] [stroke-dashoffset:1] transition-[stroke-dashoffset] duration-400 ease-out group-data-active:[stroke-dashoffset:0] group-data-active:[transition-delay:calc(260ms+var(--n)*55ms)]";
+const front =
+  "motion-reduce:transition-opacity motion-reduce:duration-300 motion-reduce:group-data-active:opacity-0";
 
-const bioWord =
-  "inline-block translate-y-1 opacity-0 blur-[3px] transition-[opacity,translate,filter] duration-300 group-data-active:translate-y-0 group-data-active:opacity-100 group-data-active:blur-[0px] group-data-active:[transition-delay:calc(320ms+var(--i)*28ms)] motion-reduce:transition-opacity";
+const back =
+  "rotate-y-180 motion-reduce:rotate-y-0 motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-300 motion-reduce:group-data-active:opacity-100";
 
-/** Tilt each nickname letter lands from, cycled: a hand-thrown, uneven feel. */
-const tilts = [-16, 11, -7, 14, -12, 8];
-
-/** Splits text into inline-block letters (words kept unbroken), indexed for staggering. */
-function Letters({ text, className }: { text: string; className: string }) {
-  let i = 0;
-  return text.split(" ").map((word, w) => (
-    <Fragment key={w}>
-      {w > 0 && " "}
-      <span className="inline-block whitespace-nowrap">
-        {Array.from(word).map((char) => {
-          const index = i++;
-          return (
-            <span
-              key={index}
-              className={className}
-              style={
-                {
-                  "--i": index,
-                  "--r": tilts[index % tilts.length],
-                } as React.CSSProperties
-              }
-            >
-              {char}
-            </span>
-          );
-        })}
-      </span>
-    </Fragment>
-  ));
-}
+const title = "font-bold heading-36pt text-[22px] leading-[1.2] sm:text-[26px]";
 
 /* ---------------------------------------------------------------- avatar */
 
-/** Spray tuning. Sizes are fractions of the avatar width, times in ms. */
-const spray = {
-  paintDuration: 700,
-  eraseDuration: 450,
-  /** Horizontal passes the nozzle makes, top to bottom (serpentine). */
-  passes: 3,
-  /** Spread of the paint cone around the nozzle. */
-  spread: 0.2,
-  /** Big, dense droplets that build the solid coat, per 16 ms. */
-  coat: 34,
-  coatSize: [0.025, 0.06],
-  /** Fine, wider specks that give the grainy spray-can edge, per 16 ms. */
-  speckle: 90,
-  speckleSize: [0.004, 0.012],
-  speckleSpread: 1.8,
-} as const;
+/**
+ * Portraits and clips are 3:4, the avatar is square: crop to the face, which
+ * sits a little above the middle of the frame.
+ */
+const facing = "object-cover object-[50%_30%]";
 
-function SprayAvatar({
+/**
+ * Square portrait. With `video` (the back face) the boomerang clip fades in
+ * (VP9 WebM) over the still and loops while the card is active; a browser
+ * that cannot play it keeps the still. It fades in only once a
+ * frame is playing, so a slow load never shows an empty box. On leave it
+ * pauses but stays on screen while the card turns back (hiding it at once
+ * would flash the still on the back face mid-turn), then rewinds and hides.
+ * With reduced motion the still stays.
+ */
+function Avatar({
   image,
-  overlay,
-  alt,
-  active,
+  video,
+  alt = "",
+  active = false,
 }: {
   image?: string;
-  overlay?: string;
-  alt: string;
-  active: boolean;
+  video?: Member["video"];
+  alt?: string;
+  active?: boolean;
 }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const overlayRef = useRef<HTMLImageElement>(null);
-  const engine = useRef<SprayEngine | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -219,230 +179,82 @@ function SprayAvatar({
   }, []);
 
   useEffect(() => {
-    if (
-      !overlay ||
-      reducedMotion ||
-      !canvasRef.current ||
-      !overlayRef.current ||
-      !boxRef.current
-    )
+    const el = videoRef.current;
+    if (!el) return;
+    if (active && !reducedMotion) {
+      // play() rejects when interrupted by a quick leave: nothing to do then.
+      el.play().catch(() => {});
       return;
-    engine.current ??= new SprayEngine(
-      boxRef.current,
-      canvasRef.current,
-      overlayRef.current,
-    );
-    engine.current.run(active ? "paint" : "erase");
-  }, [active, overlay, reducedMotion]);
-
-  useEffect(() => () => engine.current?.stop(), []);
+    }
+    el.pause();
+    const rewind = window.setTimeout(() => {
+      setPlaying(false);
+      el.currentTime = 0;
+    }, FLIP_MS);
+    return () => window.clearTimeout(rewind);
+  }, [active, reducedMotion]);
 
   return (
-    <div
-      ref={boxRef}
-      className="relative aspect-3/4 w-36 shrink-0 overflow-hidden rounded-[20px] bg-lilac sm:w-44 lg:w-56"
-    >
+    <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-lilac">
       {image ? (
         <Image
           src={image}
           alt={alt}
           fill
-          sizes="(min-width: 1024px) 224px, (min-width: 600px) 176px, 144px"
-          className="object-cover"
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className={facing}
         />
       ) : (
         <span
           aria-hidden="true"
-          className="absolute inset-0 m-auto size-1/2 bg-foreground/15 mask-[url(/pictogram.svg)] mask-contain mask-center mask-no-repeat"
+          className="absolute inset-0 m-auto size-1/2 bg-foreground/15 mask-[url(/brand/goatai-pictogram.svg)] mask-contain mask-center mask-no-repeat"
         />
       )}
-      {overlay && (
-        <>
-          {/* Source for the canvas; shown directly (cross-fade) only with reduced motion.
-              A plain <img>: the overlay is a small SVG, there is nothing to optimize. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={overlayRef}
-            src={overlay}
-            alt=""
-            aria-hidden="true"
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 ${
-              reducedMotion && active ? "opacity-100" : "opacity-0"
-            }`}
-          />
-          <canvas
-            ref={canvasRef}
-            aria-hidden="true"
-            className="absolute inset-0 size-full"
-          />
-        </>
+      {video && !reducedMotion && (
+        <video
+          ref={videoRef}
+          aria-hidden="true"
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          preload="metadata"
+          onPlaying={() => setPlaying(true)}
+          className={`absolute inset-0 size-full ${facing} transition-opacity duration-300 ${
+            playing ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          <source src={video} type="video/webm" />
+        </video>
       )}
     </div>
   );
 }
 
-type Mode = "paint" | "erase";
-
-/**
- * Paints the graffiti overlay through a mask built from spray droplets.
- * A virtual nozzle sweeps the avatar in serpentine passes; every frame it
- * drops a few big droplets (the coat) and many fine specks (the overspray),
- * normally distributed around it. Erasing replays the same spray with
- * "destination-out", so the clean portrait comes back the same way.
- */
-class SprayEngine {
-  private mask = document.createElement("canvas");
-  private frame = 0;
-  private mode: Mode = "erase";
-  private start = 0;
-  private last = 0;
-  private painted = false;
-
-  constructor(
-    private box: HTMLElement,
-    private canvas: HTMLCanvasElement,
-    private img: HTMLImageElement,
-  ) {}
-
-  run(mode: Mode) {
-    if (mode === this.mode) return;
-    if (mode === "erase" && !this.painted) {
-      this.mode = mode;
-      return;
-    }
-    this.mode = mode;
-    if (mode === "paint" && !this.painted) this.resize();
-    if (!this.img.complete || !this.img.naturalWidth) {
-      this.img.addEventListener("load", () => this.mode === mode && this.begin(), {
-        once: true,
-      });
-      return;
-    }
-    this.begin();
-  }
-
-  stop() {
-    cancelAnimationFrame(this.frame);
-  }
-
-  private begin() {
-    cancelAnimationFrame(this.frame);
-    this.start = this.last = performance.now();
-    this.painted = true;
-    this.frame = requestAnimationFrame(this.tick);
-  }
-
-  private resize() {
-    const { width, height } = this.box.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.round(width * dpr);
-    const h = Math.round(height * dpr);
-    for (const c of [this.canvas, this.mask]) {
-      if (c.width !== w || c.height !== h) {
-        c.width = w;
-        c.height = h;
-      }
-    }
-  }
-
-  private tick = (now: number) => {
-    const duration = this.mode === "paint" ? spray.paintDuration : spray.eraseDuration;
-    const p = Math.min((now - this.start) / duration, 1);
-    const steps = Math.min((now - this.last) / 16, 4);
-    this.last = now;
-
-    const m = this.mask.getContext("2d")!;
-    const { width: w, height: h } = this.mask;
-    m.globalCompositeOperation =
-      this.mode === "paint" ? "source-over" : "destination-out";
-    m.fillStyle = "#000";
-
-    if (p >= 1) {
-      // Seal the last pinholes so the end state is exact.
-      if (this.mode === "paint") m.fillRect(0, 0, w, h);
-      else m.clearRect(0, 0, w, h);
-    } else {
-      // Nozzle position along a serpentine path, slightly past the edges.
-      const pass = Math.min(Math.floor(p * spray.passes), spray.passes - 1);
-      const t = p * spray.passes - pass;
-      const nx = -0.1 + 1.2 * (pass % 2 ? 1 - t : t);
-      const ny = (pass + 0.5) / spray.passes;
-      this.droplets(
-        m,
-        nx * w,
-        ny * h,
-        spray.coat * steps,
-        spray.coatSize,
-        spray.spread,
-        w,
-      );
-      this.droplets(
-        m,
-        nx * w,
-        ny * h,
-        spray.speckle * steps,
-        spray.speckleSize,
-        spray.spread * spray.speckleSpread,
-        w,
-      );
-    }
-
-    this.draw();
-
-    if (p < 1) this.frame = requestAnimationFrame(this.tick);
-    else if (this.mode === "erase") this.painted = false;
-  };
-
-  private droplets(
-    m: CanvasRenderingContext2D,
-    x: number,
-    y: number,
-    count: number,
-    [min, max]: readonly [number, number],
-    spread: number,
-    w: number,
-  ) {
-    m.beginPath();
-    for (let i = 0; i < count; i++) {
-      const [gx, gy] = gaussian();
-      const r = (min + Math.random() * (max - min)) * w;
-      const dx = x + gx * spread * w;
-      const dy = y + gy * spread * w * 1.3;
-      m.moveTo(dx + r, dy);
-      m.arc(dx, dy, r, 0, Math.PI * 2);
-    }
-    m.fill();
-  }
-
-  private draw() {
-    const c = this.canvas.getContext("2d")!;
-    const { width: w, height: h } = this.canvas;
-    c.globalCompositeOperation = "source-over";
-    c.clearRect(0, 0, w, h);
-    c.drawImage(this.mask, 0, 0);
-    c.globalCompositeOperation = "source-in";
-    // object-fit: cover
-    const { naturalWidth: iw, naturalHeight: ih } = this.img;
-    const scale = Math.max(w / iw, h / ih);
-    c.drawImage(
-      this.img,
-      (w - iw * scale) / 2,
-      (h - ih * scale) / 2,
-      iw * scale,
-      ih * scale,
-    );
-  }
-}
-
-/** Two independent standard normal samples (Box–Muller). */
-function gaussian(): [number, number] {
-  const u = 1 - Math.random();
-  const v = Math.random();
-  const r = Math.sqrt(-2 * Math.log(u));
-  return [r * Math.cos(2 * Math.PI * v), r * Math.sin(2 * Math.PI * v)];
-}
-
 /* --------------------------------------------------------------- socials */
+
+/** Social links, pinned to the bottom of a face. A click on one never flips the card. */
+function Socials({ member }: { member: Member }) {
+  if (!member.socials?.length) return null;
+  return (
+    <ul className="mt-auto flex gap-2 pt-4">
+      {member.socials.map((social) => (
+        <li key={social.href}>
+          <a
+            href={social.href}
+            target={social.kind === "email" ? undefined : "_blank"}
+            rel="noreferrer"
+            aria-label={`${member.name} on ${socialLabels[social.kind]}`}
+            onClick={(e) => e.stopPropagation()}
+            className="grid size-9 place-items-center rounded-full bg-stone text-foreground transition-[translate] duration-200 hover:-translate-y-0.5"
+          >
+            <SocialIcon kind={social.kind} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 const socialLabels: Record<SocialKind, string> = {
   linkedin: "LinkedIn",
