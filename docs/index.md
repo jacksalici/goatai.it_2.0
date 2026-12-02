@@ -6,9 +6,10 @@ Each doc explains **what** an element is, **why** it looks and behaves the way i
 
 ## Index
 
-| Doc                       | What it covers                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| [Dot field](dot-field.md) | The animated dot grid of the hero and the "Ask" section, and its variants: Gradient dot field, Faded dot field, Depth dot field |
+| Doc                       | What it covers                                                                                                                                                                |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Dot field](dot-field.md) | The animated dot grid of the hero and the "Ask" section, and its variants: Gradient dot field, Faded dot field, Depth dot field                                               |
+| [Team card](team-card.md) | A person on the Team page: portrait, name, role and socials, with the spray-paint hover that sprays a graffiti overlay, swaps the name for the nickname and reveals a fun bio |
 
 ## Conventions
 

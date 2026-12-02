@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { PageHeader } from "@/components/page-header";
+import { TeamCard } from "@/components/team-card";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/content";
 import { team } from "@/lib/team";
@@ -23,31 +23,9 @@ export default function TeamPage() {
         intro="Researchers, engineers and a few people who make sure the researchers and engineers talk to clients. When you work with GoatAI, you work directly with the people who build it."
       />
 
-      <section className="shell grid gap-x-6 gap-y-12 pb-17 sm:grid-cols-2 sm:pb-24 md:grid-cols-3">
+      <section className="shell grid gap-x-12 gap-y-12 pb-17 sm:gap-y-16 sm:pb-24 md:grid-cols-2">
         {team.map((member, index) => (
-          <article key={`${member.role}-${index}`}>
-            <div className="relative aspect-4/5 overflow-hidden rounded-[20px] bg-periwinkle">
-              {member.image ? (
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  sizes="(min-width: 900px) 400px, 100vw"
-                  className="object-cover"
-                />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 m-auto size-1/2 bg-foreground/15 mask-[url(/pictogram.svg)] mask-contain mask-center mask-no-repeat"
-                />
-              )}
-            </div>
-            <h2 className="mt-4.5 font-semibold tracking-[-0.03em] text-[26px] leading-[1.2]">
-              {member.name}
-            </h2>
-            <p className="mt-1 text-sm font-medium text-brand">{member.role}</p>
-            <p className="mt-2.5 leading-normal text-muted-foreground">{member.bio}</p>
-          </article>
+          <TeamCard key={`${member.role}-${index}`} member={member} />
         ))}
       </section>
 

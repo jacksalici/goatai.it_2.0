@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="600" height="800">
+  <!--
+    Graffiti overlay for jack.png (3:4, same framing): a beanie with a crown badge,
+    a hand holding a pizza slice up to the mouth, a "JACK" tag on the shirt, motion
+    marks and sparkles. Colors are the GoatAI accents
+    (blue #3a6ea5, coral #e86b49, periwinkle #a6b4f3). The "spray" filter roughens
+    every stroke and adds a speckled overspray halo, like a real spray can.
+  -->
+  <defs>
+    <filter id="spray" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <!-- Rough, slightly bleeding edges. -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="grain" />
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough" />
+      <!-- Overspray: a wide blurred copy, kept only where high-frequency noise peaks. -->
+      <feGaussianBlur in="rough" stdDeviation="4.5" result="halo" />
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" result="dust" />
+      <feColorMatrix in="dust" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  14 0 0 0 -7.2" result="specks" />
+      <feComposite in="halo" in2="specks" operator="in" result="overspray" />
+      <!-- Paint texture: a little noise in the coat itself. -->
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.35" result="coatNoise" />
+      <feComposite in="rough" in2="coatNoise" operator="in" result="coat" />
+      <feMerge>
+        <feMergeNode in="overspray" />
+        <feMergeNode in="coat" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#spray)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Beanie: blue dome, ribbed cuff over the forehead, coral crown badge. -->
+    <g stroke="#2c5788" stroke-width="3.5">
+      <path fill="#3a6ea5" d="M93 124 Q90 64 148 57 Q206 62 203 124 Z" />
+      <path fill="#33649a" d="M89 121 Q148 110 207 121 L209 149 Q148 158 91 149 Z" />
+    </g>
+    <g stroke="#a6b4f3" stroke-width="2.4" opacity="0.55">
+      <path d="M100 120 L101 149" /><path d="M111 118 L111 151" /><path d="M122 117 L122 152" />
+      <path d="M133 116 L133 153" /><path d="M163 116 L163 153" /><path d="M174 117 L174 152" />
+      <path d="M185 118 L185 151" /><path d="M196 120 L196 149" />
+    </g>
+    <g stroke="#a6b4f3" stroke-width="4">
+      <path d="M110 98 Q114 76 134 68" />
+      <path d="M104 112 L106 106" />
+    </g>
+    <path fill="#e86b49" stroke="#e86b49" stroke-width="2" d="M136 145 L133 124 L142 133 L148 120 L154 133 L163 124 L160 145 Z" />
+
+    <!-- Arm and palm, coming in from the bottom-right edge. -->
+    <path fill="#a6b4f3" stroke="#3a6ea5" stroke-width="4" d="M252 228 Q262 200 282 204 Q300 214 306 250 L306 330 Q285 335 276 318 Z" />
+    <path fill="#e86b49" stroke="#3a6ea5" stroke-width="4" d="M272 300 Q290 290 308 296 L308 345 Q288 345 270 330 Z" />
+    <g stroke="#3a6ea5" stroke-width="2.5">
+      <path d="M282 296 L284 336" /><path d="M294 294 L296 340" />
+    </g>
+
+    <!-- Pizza slice, tip at the mouth. -->
+    <g stroke="#3a6ea5" stroke-width="4">
+      <path fill="#f5b74a" d="M170 213 L238 174 Q252 207 246 242 Z" />
+      <!-- Cheese drips. -->
+      <path fill="#f5b74a" d="M190 221 Q188 238 194 241 Q200 238 198 224 Z" />
+      <path fill="#f5b74a" d="M212 229 Q210 254 217 258 Q224 253 221 232 Z" />
+      <path fill="#f5b74a" d="M231 236 Q230 247 235 249 Q240 246 238 238 Z" />
+      <!-- Crust. -->
+      <path stroke="#3a6ea5" stroke-width="15" d="M236 176 Q249 207 244 240" />
+      <path stroke="#e8924a" stroke-width="8" d="M236 176 Q249 207 244 240" />
+    </g>
+    <g fill="#e86b49" stroke="#c4502f" stroke-width="2">
+      <circle cx="205" cy="200" r="7.5" />
+      <circle cx="225" cy="214" r="6.5" />
+      <circle cx="221" cy="190" r="5" />
+    </g>
+    <g fill="#c4502f">
+      <circle cx="203" cy="198" r="1.6" /><circle cx="208" cy="203" r="1.3" /><circle cx="226" cy="212" r="1.4" />
+    </g>
+
+    <!-- Fingers wrapped around the crust, and the thumb on top. -->
+    <g id="fingers">
+      <path d="M241 193 L262 194" />
+      <path d="M240 207 L265 208" />
+      <path d="M240 221 L265 222" />
+      <path d="M241 235 L262 236" />
+      <path d="M258 186 L244 178" />
+    </g>
+    <use href="#fingers" stroke="#3a6ea5" stroke-width="16" />
+    <use href="#fingers" stroke="#dfe4fb" stroke-width="10" />
+
+    <!-- "JACK" tag on the shirt: blue outline, periwinkle fill, drips. -->
+    <g transform="rotate(-8 105 335)">
+      <g stroke="#3a6ea5" stroke-width="3.5">
+        <path d="M68 357 L68 376" />
+        <path d="M121 356 L121 384" />
+        <path d="M168 356 L168 368" />
+        <path d="M42 354 L42 363" />
+      </g>
+      <g fill="#3a6ea5">
+        <circle cx="68" cy="378" r="3.2" />
+        <circle cx="121" cy="386" r="3.6" />
+        <circle cx="168" cy="370" r="3" />
+        <circle cx="42" cy="365" r="2.6" />
+      </g>
+      <g id="tag">
+        <path d="M38 312 L64 309 M54 311 L52 344 Q50 360 36 352" />
+        <path d="M68 356 L84 311 L100 354 M75 339 L94 337" />
+        <path d="M134 318 Q112 308 108 333 Q107 357 131 353" />
+        <path d="M146 311 L144 356 M172 311 L148 334 L172 355" />
+      </g>
+      <use href="#tag" stroke="#3a6ea5" stroke-width="16" />
+      <use href="#tag" stroke="#a6b4f3" stroke-width="8" />
+      <path d="M28 390 Q110 376 196 384" stroke="#e86b49" stroke-width="6" />
+    </g>
+
+    <!-- Motion marks around the head. -->
+    <g stroke="#a6b4f3" stroke-width="6">
+      <path d="M56 150 L80 160" />
+      <path d="M50 177 L78 179" />
+      <path d="M56 205 L80 196" />
+    </g>
+    <g stroke="#e86b49" stroke-width="5">
+      <path d="M220 128 L240 112" />
+      <path d="M228 146 L254 140" />
+    </g>
+
+    <!-- Sparkles. -->
+    <g stroke="none">
+      <path fill="#a6b4f3" d="M246 60 Q248 74 262 76 Q248 78 246 92 Q244 78 230 76 Q244 74 246 60 Z" />
+      <path fill="#e86b49" d="M54 96 Q55 106 65 107 Q55 108 54 118 Q53 108 43 107 Q53 106 54 96 Z" />
+      <path fill="#a6b4f3" d="M42 238 Q43 247 52 248 Q43 249 42 258 Q41 249 32 248 Q41 247 42 238 Z" />
+    </g>
+  </g>
+</svg>
