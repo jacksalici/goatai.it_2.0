@@ -1,17 +1,19 @@
 import { AskSection } from "@/components/ask-section";
+import { Belief } from "@/components/belief";
 import { Clients } from "@/components/clients";
 import { Hero } from "@/components/hero";
 import { Journal } from "@/components/journal";
-import { Services } from "@/components/services";
+import { Journey } from "@/components/journey";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Clients />
-      <Services />
-      <Journal />
+      <Belief />
+      <Journey />
       <AskSection />
+      <Journal />
     </>
   );
 }

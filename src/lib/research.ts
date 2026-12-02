@@ -6,7 +6,7 @@ export const researchAreas = [
     body: "Finding and following people in crowded, messy, real-world scenes.",
   },
   {
-    title: "Human behavior understanding",
+    title: "Human behaviour understanding",
     body: "Pose, action and interaction analysis, robust to occlusion and odd viewpoints.",
   },
   {

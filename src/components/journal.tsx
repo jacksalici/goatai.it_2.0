@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { Reveal } from "@/components/motion";
 import { PostCard } from "@/components/post-card";
 import { SectionHeading } from "@/components/section-heading";
 import { posts } from "@/lib/posts";
@@ -26,12 +27,14 @@ export function Journal() {
       </SectionHeading>
 
       <div className="grid gap-11 sm:grid-cols-2 sm:gap-6 md:grid-cols-3">
-        {posts.slice(0, 3).map((post) => (
-          <PostCard
+        {posts.slice(0, 3).map((post, index) => (
+          <Reveal
             key={post.slug}
-            post={post}
+            index={index}
             className="sm:last:col-span-full md:last:col-span-1"
-          />
+          >
+            <PostCard post={post} />
+          </Reveal>
         ))}
       </div>
     </section>

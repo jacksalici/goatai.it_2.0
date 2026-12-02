@@ -1,4 +1,4 @@
-import type { ServiceArtName } from "@/components/service-art";
+import type { JourneyArtName } from "@/components/journey-art";
 
 export const navLinks = [
   { label: "Research", href: "/research" },
@@ -21,25 +21,51 @@ export const capabilities = [
   { text: "Safety", x: 0.74, y: 0.22 },
 ];
 
-export const services: {
+/** "How we work" trail on the home page: one station per step, in order. */
+export const journey: {
+  label: string;
   title: string;
   body: string;
-  art: ServiceArtName;
+  art?: JourneyArtName;
+  /** A fork in the trail: the step splits into these paths. */
+  paths?: { label: string; title: string; body: string; art: JourneyArtName }[];
 }[] = [
   {
-    title: "Tell us the problem",
-    body: "A real conversation with the people who will build it. We dig into your challenge before touching a model.",
-    art: "loop",
+    label: "Listen",
+    title: "We start from your problem, not from a model.",
+    body: "A real conversation with the engineers who will build it: your process, your data and what a good result looks like to you.",
+    art: "listen",
   },
   {
-    title: "Prove it, then prototype",
-    body: "A feasibility study first, then a working prototype shaped around your data and your needs.",
-    art: "roots",
+    label: "Prove",
+    title: "We prove it before we build it.",
+    body: "A feasibility study on your own data, then a working prototype. If the data says no, we tell you, before anyone has spent real money.",
+    art: "prove",
   },
   {
-    title: "Scale up to production",
-    body: "From prototype to a robust, industrial product. Sure-footed on any terrain, like a goat.",
-    art: "terrain",
+    label: "Build",
+    title: "Then we choose the way up.",
+    body: "Most problems need proven AI fitted to the way you already work. A few need something new. We do both.",
+    paths: [
+      {
+        label: "Adapt",
+        title: "AI in your pipeline",
+        body: "We fit proven models to your cameras, your software and your people, so nothing has to be torn down.",
+        art: "adapt",
+      },
+      {
+        label: "Invent",
+        title: "Models that don't exist yet",
+        body: "When nothing off the shelf fits, we design new ones, with twenty years of university research behind us.",
+        art: "invent",
+      },
+    ],
+  },
+  {
+    label: "Scale",
+    title: "We take it to production.",
+    body: "From prototype to an industrial system that runs on every line and every shift. We stay to keep it working as your data changes.",
+    art: "scale",
   },
 ];
 
@@ -53,7 +79,7 @@ export const footerColumns = [
   {
     title: "Solutions",
     links: [
-      { label: "How it works", href: "/#services" },
+      { label: "How we work", href: "/#how-we-work" },
       { label: "Case studies", href: "/case-studies" },
       { label: "Research", href: "/research" },
     ],

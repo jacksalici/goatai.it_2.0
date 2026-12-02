@@ -40,11 +40,11 @@ export default function ContactPage() {
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noreferrer" : undefined}
-            className="group rounded-3xl border p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5 sm:p-7.5"
+            className="group rounded-3xl bg-card p-6 transition duration-300 hover:-translate-y-1 hover:halo sm:p-7.5"
           >
             <Icon className="size-5 text-brand" strokeWidth={1.33} />
-            <p className="mt-6 text-sm text-muted-foreground">{label}</p>
-            <p className="mt-1 text-lg transition-colors group-hover:text-brand">
+            <p className="mt-6 text-sm">{label}</p>
+            <p className="mt-1 text-lg decoration-1 underline-offset-4 group-hover:underline">
               {value}
             </p>
           </a>

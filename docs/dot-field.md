@@ -9,7 +9,7 @@ Source: [src/components/dot-field.tsx](../src/components/dot-field.tsx)
 From back to front, a dot field is made of up to five layers:
 
 1. **Background.** Either the animated gradient or a flat color set on the container.
-2. **Gradient** _(optional)_. Soft color areas ("blobs") in blue, periwinkle and coral that slowly drift and blend into each other. Colors are mixed in OKLab, so the blends look even to the eye.
+2. **Gradient** _(optional)_. Soft color areas ("blobs") in blue, lilac and coral that slowly drift and blend into each other. Colors are mixed in OKLab, so the blends look even to the eye.
 3. **Grain** _(only with the gradient)_. A light film-grain noise on top of the gradient, re-drawn many times per second (`grainFps`).
 4. **Dots.** A regular grid of square cells, centered in the container with the same gap to the edge on all four sides (the spacing is nudged slightly to make the gaps match; on near-square boxes a difference of a few pixels can remain). With the `static` pulse each dot gets one of three sizes at random (small, medium, large), always the same across reloads; with any other pulse all dots share the small size at rest and grow only when they pop (see Pulses).
 5. **Labels** _(optional)_. Some grid points carry a label: a bigger dot that grows into a pill with text (the "dot-to-chip morph").
@@ -60,7 +60,7 @@ The position, color and drift of each gradient blob is set in the `blobs` array,
 
 ### Gradient dot field
 
-Also called "dot field over gradient". Cream dots on the animated blue / periwinkle / coral gradient, with grain and labels.
+Also called "dot field over gradient". Cream dots on the animated blue / lilac / coral gradient, with grain and labels.
 
 - **Used in:** the home page hero ([src/components/hero-visual.tsx](../src/components/hero-visual.tsx)).
 - **Labels:** the GoatAI capabilities, defined in `capabilities` in [src/lib/content.ts](../src/lib/content.ts).

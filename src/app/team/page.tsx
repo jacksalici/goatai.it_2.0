@@ -30,17 +30,17 @@ export default function TeamPage() {
       </section>
 
       <section className="shell pb-17 sm:pb-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-periwinkle/40 p-8 sm:flex-row sm:items-center sm:p-12">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-foreground p-8 text-background sm:flex-row sm:items-center sm:p-12">
           <div>
-            <p className="font-semibold tracking-[-0.03em] text-[32px] leading-[1.15]">
+            <p className="font-bold heading-36pt text-[32px] leading-[1.15]">
               Join <em>the herd.</em>
             </p>
-            <p className="mt-2 max-w-130 text-muted-foreground">
+            <p className="mt-2 max-w-130">
               We're always happy to hear from people who love computer vision and want
               to see it out in the world. Send us a few lines and your CV.
             </p>
           </div>
-          <Button asChild size="lg">
+          <Button asChild size="lg" variant="secondary">
             <a href={`mailto:${contact.email}?subject=Joining%20the%20herd`}>
               Write to us
             </a>

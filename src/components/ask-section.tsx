@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { suggestions } from "@/lib/content";
 
-const askDotColors = ["blue", "periwinkle", "coral"];
+const askDotColors = ["blue", "lilac", "coral"];
 
 export function AskSection() {
   const [question, setQuestion] = useState("");
@@ -36,17 +36,17 @@ export function AskSection() {
           className="aurora-orbs absolute inset-0 -z-20 [--glow-x:46%] [--glow-y:30%]"
         />
         <div className="relative flex w-full flex-col items-center text-center">
-          <h2 className="font-semibold tracking-[-0.03em] text-[44px] leading-[1.1] text-background sm:text-[clamp(46px,5vw,64px)]">
+          <h2 className="font-bold heading-36pt text-[44px] leading-[1.1] text-background sm:text-[clamp(46px,5vw,64px)]">
             Ask the goat <em>anything.</em>
           </h2>
-          <p className="mt-5 mb-7.5 text-[15px] text-background/70 sm:text-[17px]">
+          <p className="mt-5 mb-7.5 text-base text-background sm:text-[17px]">
             Tell us the problem you want to solve. A human will read it, the goat will
             help.
           </p>
 
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-190 rounded-[28px] bg-card pt-5 pr-3.5 pb-3.5 pl-4 text-left shadow-2xl sm:pl-5.5"
+            className="w-full max-w-190 rounded-[28px] bg-card pt-5 pr-3.5 pb-3.5 pl-4 text-left shadow-2xl has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-background sm:pl-5.5"
           >
             <label htmlFor="goat-question" className="sr-only">
               Ask GoatAI a question
@@ -56,7 +56,7 @@ export function AskSection() {
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="Could computer vision make my production line safer?"
-              className="mb-4 h-auto border-0 p-0 text-[15px] shadow-none placeholder:text-subtle-foreground focus-visible:ring-0 sm:text-lg md:text-lg"
+              className="mb-4 h-auto border-0 p-0 text-base shadow-none placeholder:text-subtle-foreground focus-visible:shadow-none! focus-visible:outline-none! sm:text-lg md:text-lg"
             />
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -64,14 +64,14 @@ export function AskSection() {
                   type="button"
                   variant="outline"
                   size="icon-lg"
-                  className="rounded-full bg-card text-muted-foreground"
+                  className="rounded-full bg-card"
                   aria-label="Add attachment"
                 >
                   <Plus className="size-5" strokeWidth={1.33} />
                 </Button>
                 <Badge
                   variant="outline"
-                  className="gap-1.5 px-2.5 py-2 text-xs font-normal text-muted-foreground sm:px-3.5 sm:text-sm"
+                  className="gap-1.5 px-2.5 py-2 text-xs font-normal sm:px-3.5 sm:text-sm"
                 >
                   <span className="size-2 rounded-full bg-brand" />
                   Human review on
@@ -106,9 +106,9 @@ export function AskSection() {
           {sent && (
             <div
               role="status"
-              className="mt-4.5 w-full max-w-190 rounded-2xl border border-background/30 bg-foreground/50 px-4.5 backdrop-blur-xs py-3 text-left text-sm text-background"
+              className="mt-4.5 w-full max-w-190 rounded-2xl bg-foreground/50 px-4.5 backdrop-blur-xs py-3 text-left text-sm text-background"
             >
-              <span className="font-medium text-brand">Received</span>
+              <span className="font-medium">Received</span>
               <p className="mt-0.5">“{sent}” — the herd will be in touch.</p>
             </div>
           )}
