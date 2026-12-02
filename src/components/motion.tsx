@@ -4,7 +4,7 @@ import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import * as m from "motion/react-m";
 
 /** Ease-out with a long, soft landing: elements arrive quickly and settle. */
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 /** Seconds between consecutive items of a sequence (hero lines, cards in a grid). */
 const STEP = 0.08;

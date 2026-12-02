@@ -27,7 +27,8 @@ Source: [src/components/motion.tsx](../src/components/motion.tsx)
 - Hero: headline, intro and buttons, in sequence.
 - `SectionHeading`: title block, then the side content.
 - `PageHeader`: title, then intro.
-- Press wordmarks, Services cards and Journal cards, each in sequence.
+- Press wordmarks and Journal cards, each in sequence.
+- The home page Journey: text and illustration cards, plus the scroll-driven trail and looping illustrations (see [Journey](journey.md)).
 
 ## Do / Don't
 

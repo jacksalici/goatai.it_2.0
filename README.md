@@ -27,6 +27,6 @@ src/app/layout.tsx   # shared header + footer
 src/app/page.tsx     # home
 src/app/*/page.tsx   # about, team, contact, research, blog, case-studies
 src/components/      # page sections + shadcn/ui primitives in ui/
-src/lib/content.ts   # nav, footer, services, contact details
+src/lib/content.ts   # nav, footer, journey steps, contact details
 src/lib/*.ts         # posts, case studies, research, team (placeholder copy)
 ```

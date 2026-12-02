@@ -52,6 +52,8 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-paper: var(--paper);
   --color-sand: var(--sand);
   --color-blue: var(--blue);
   --color-coral: var(--coral);

@@ -30,7 +30,7 @@ export function Hero() {
             <Link href="/contact">Start building with us</Link>
           </Button>
           <Button asChild size="lg" variant="secondary" className="w-60 sm:w-auto">
-            <a href="#services">How it works</a>
+            <a href="#how-we-work">How we work</a>
           </Button>
         </Reveal>
       </section>
