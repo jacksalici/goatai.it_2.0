@@ -30,7 +30,7 @@ Components use tokens (`bg-background`, `text-foreground`, `bg-brand`) wherever 
 
 ### Surfaces
 
-The default is Ink text on Paper. Cards (case-study cards, Journey illustration cards, contact and value cards, stat and research cells, the mobile menu, the ask box) are Sand with no border: the Sand-on-Paper step is the edge. Use `bg-card`, never `bg-background`, for a card surface. Grids of cells (stats, case-study metrics, research) are Sand cells separated by a small Paper gap, not by hairlines.
+The default is Ink text on Paper. Cards (case-study cards, Journey illustration cards, contact and value cards, stat and research cells, the mobile menu, the ask box) are Sand with no border: the Sand-on-Paper step is the edge. Use `bg-card`, never `bg-background`, for a card surface. Grids of cells (stats, case-study metrics, research) are Sand cells separated by a small Paper gap, not by hairlines. The one exception is the home page Journey: its trail runs round each illustration card as the card's border (see [Journey](journey.md)).
 
 Interactive cards (case studies, contact) use the `halo` utility on hover: the card stays Sand and glows with Tech Blue (a tight rim plus a wide bloom, no offset). No dark drop shadows on cards.
 
