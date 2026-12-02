@@ -13,6 +13,7 @@ Each doc explains **what** an element is, **why** it looks and behaves the way i
 | [Logo](logo.md)                   | The official lockup, pictogram and motto artwork in public/brand, where each is used, clear space and minimum sizes                                                                                                         |
 | [Typography](typography.md)       | DM Sans and Newsreader Italic, the type hierarchy, minimum body size and the wordmark                                                                                                                                       |
 | [Tone of voice](tone-of-voice.md) | How GoatAI writes: principles, the writing checklist (British spelling, no hype) and examples                                                                                                                               |
+| [Motion](motion.md)               | Scroll reveals built on Motion: `MotionProvider`, `Reveal`, sequencing with `index`, reduced motion                                                                                                                         |
 
 ## Conventions
 

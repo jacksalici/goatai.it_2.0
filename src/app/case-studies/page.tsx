@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
         {caseStudies.map((study, index) => (
           <article
             key={study.slug}
-            className="group relative flex flex-col overflow-hidden rounded-3xl bg-card transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5"
+            className="group relative flex flex-col overflow-hidden rounded-3xl bg-card transition duration-300 hover:-translate-y-1 hover:halo"
           >
             <div className="p-6 sm:p-7.5">
               <div className="flex items-center justify-between text-sm">

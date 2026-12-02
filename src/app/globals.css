@@ -127,6 +127,17 @@
 }
 
 /*
+ * Halo — the hover state of interactive cards: the card stays Sand and
+ * glows with accent 1 (Tech Blue, --brand), a tight bright rim plus a wide
+ * soft bloom, instead of a dark drop shadow. No offset: light, not depth.
+ */
+@utility halo {
+  box-shadow:
+    0 0 16px -2px color-mix(in oklab, var(--brand) 70%, transparent),
+    0 0 64px 4px color-mix(in oklab, var(--brand) 55%, transparent);
+}
+
+/*
  * Headings at a fixed optical size: DM Sans's display cut (opsz 36, of 9–40),
  * whatever the font size. Every other text is pinned to opsz 14 on body. No font-family
  * here: it is inherited, and the serif press names must keep theirs.

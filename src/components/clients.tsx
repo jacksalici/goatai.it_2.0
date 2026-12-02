@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 /** Press wordmarks, each with its own typographic style. */
@@ -17,16 +18,17 @@ export function Clients() {
     >
       <p className="mb-7 text-sm">They talked about the goat</p>
       <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4.5 md:flex-nowrap md:justify-between">
-        {clients.map((client) => (
-          <span
-            key={client.name}
-            className={cn(
-              "text-[clamp(17px,2vw,27px)] font-bold heading-36pt",
-              client.className,
-            )}
-          >
-            {client.name}
-          </span>
+        {clients.map((client, index) => (
+          <Reveal key={client.name} index={index}>
+            <span
+              className={cn(
+                "text-[clamp(17px,2vw,27px)] font-bold heading-36pt",
+                client.className,
+              )}
+            >
+              {client.name}
+            </span>
+          </Reveal>
         ))}
       </div>
     </section>

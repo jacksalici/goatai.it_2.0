@@ -32,6 +32,8 @@ Components use tokens (`bg-background`, `text-foreground`, `bg-brand`) wherever 
 
 The default is Ink text on Paper. Cards (service and case-study cards, contact and value cards, stat and research cells, the mobile menu, the ask box) are Sand with no border: the Sand-on-Paper step is the edge. Use `bg-card`, never `bg-background`, for a card surface. Grids of cells (stats, case-study metrics, research) are Sand cells separated by a small Paper gap, not by hairlines.
 
+Interactive cards (services, case studies, contact) use the `halo` utility on hover: the card stays Sand and glows with Tech Blue (a tight rim plus a wide bloom, no offset). No dark drop shadows on cards.
+
 The footer is a full-width Sand band (`bg-sand`) closing every page; its only line is the Stone divider above the copyright.
 
 ## Proportions
