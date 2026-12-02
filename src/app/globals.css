@@ -149,6 +149,21 @@
   font-variation-settings: "opsz" 36;
 }
 
+/*
+ * Eyebrow — the small label above a section title or a step: the only
+ * tracked text on the site (a constant 0.1em) and the only text in the lighter
+ * --eyebrow grey (5.3:1 on Paper, 4.9:1 on Sand), so it steps back behind the
+ * title it introduces.
+ */
+@utility eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--eyebrow);
+}
+
 @layer base {
   * {
     @apply border-border;

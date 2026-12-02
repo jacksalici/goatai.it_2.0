@@ -9,7 +9,7 @@ export function Belief() {
   return (
     <section aria-labelledby="belief-title" className="shell py-17 sm:py-24">
       <Reveal>
-        <p className="mb-5 text-[13px] font-medium uppercase">What we believe</p>
+        <p className="mb-5 eyebrow">What we believe</p>
       </Reveal>
       <Reveal>
         <h2

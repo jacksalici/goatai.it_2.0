@@ -36,6 +36,8 @@
   --muted: var(--sand);
   --muted-foreground: var(--slate);
   --subtle-foreground: var(--slate);
+  /* Eyebrows: Slate lightened with Stone, the lightest grey that keeps AA on Sand. */
+  --eyebrow: color-mix(in srgb, var(--slate) 85%, var(--stone));
   --accent: var(--sand);
   --accent-foreground: var(--ink);
   --brand: var(--blue);

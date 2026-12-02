@@ -1,8 +1,8 @@
 "use client";
 
-import { useScroll } from "motion/react";
+import { useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { JourneyArt } from "@/components/journey-art";
 import { Reveal } from "@/components/motion";
@@ -10,24 +10,45 @@ import { SectionHeading } from "@/components/section-heading";
 import { journey } from "@/lib/content";
 
 /**
- * The line the trail fills up to sits at this height of the viewport: the Blue
- * fill and the station nodes both use it, so a node lights up exactly when the
- * fill reaches it.
+ * The line the trail fills up to sits at this height of the viewport: the fill
+ * and the station nodes both use it, so a node lights up exactly when the fill
+ * reaches it.
  */
 const READ_LINE = "60%";
 
-/** A station on the trail: a Stone ring whose Blue core appears once reached. */
-function Node({ final = false }: { final?: boolean }) {
+/** Palette variable of the node at position `t` (0 = first, 1 = end): Blue, then Lilac, then Coral. */
+function nodeColor(t: number) {
+  if (t >= 1) return "--coral";
+  return t < 1 / 3 ? "--blue" : "--lilac";
+}
+
+const nodeCount = journey.length + 1;
+const colors = Array.from({ length: nodeCount }, (_, i) =>
+  nodeColor(i / (nodeCount - 1)),
+);
+
+/** Until the nodes are measured, spread the colors evenly. */
+const evenStops = colors.map((_, i) => (i / (nodeCount - 1)) * 100);
+
+function trailGradient(stops: number[]) {
+  const parts = colors.map((color, i) => `var(${color}) ${stops[i].toFixed(2)}%`);
+  return `linear-gradient(to bottom, var(${colors[0]}) 0%, ${parts.join(", ")})`;
+}
+
+/** A station on the trail: a Stone ring whose core, in the trail's color at that point, appears once reached. */
+function Node({ color, final = false }: { color: string; final?: boolean }) {
   return (
     <m.span
       aria-hidden="true"
-      className="absolute top-0.5 left-0 grid size-[23px] place-items-center rounded-full border-2 border-stone bg-background"
+      data-node
+      className="absolute top-0.5 left-0 grid size-[23px] place-items-center rounded-full border-3 border-stone bg-background"
       initial="idle"
       whileInView="reached"
       viewport={{ margin: `0px 0px -${100 - Number.parseInt(READ_LINE, 10)}% 0px` }}
     >
       <m.span
-        className="size-[11px] rounded-full bg-brand"
+        className="size-[11px] rounded-full"
+        style={{ backgroundColor: `var(${color})` }}
         variants={{
           idle: { scale: 0 },
           reached: {
@@ -38,7 +59,8 @@ function Node({ final = false }: { final?: boolean }) {
       />
       {final && (
         <m.span
-          className="absolute inset-0 rounded-full bg-brand"
+          className="absolute inset-0 rounded-full"
+          style={{ backgroundColor: `var(${color})` }}
           variants={{
             idle: { scale: 1, opacity: 0 },
             reached: {
@@ -53,25 +75,43 @@ function Node({ final = false }: { final?: boolean }) {
   );
 }
 
-function StepLabel({ index, label }: { index: number; label: string }) {
-  return (
-    <p className="mb-4 text-[13px] font-medium uppercase">
-      <span className="font-serif text-base normal-case italic">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className="mx-2">·</span>
-      {label}
-    </p>
-  );
-}
-
 /** "How we work": the way GoatAI walks a project, as a trail filled by scrolling. */
 export function Journey() {
+  const section = useRef<HTMLDivElement>(null);
   const trail = useRef<HTMLOListElement>(null);
+  const [stops, setStops] = useState(evenStops);
+
   const { scrollYProgress } = useScroll({
     target: trail,
     offset: [`start ${READ_LINE}`, `end ${READ_LINE}`],
   });
+  // Reveal the gradient from the top instead of stretching it, so each color stays put.
+  const clipPath = useTransform(
+    scrollYProgress,
+    (progress) => `inset(0 0 ${((1 - progress) * 100).toFixed(2)}% 0 round 3px)`,
+  );
+
+  // Pin each color of the gradient to the center of its node.
+  useEffect(() => {
+    const list = trail.current;
+    const root = section.current;
+    if (!list || !root) return;
+    const measure = () => {
+      const top = list.getBoundingClientRect().top;
+      const height = list.offsetHeight;
+      const nodes = root.querySelectorAll<HTMLElement>("[data-node]");
+      setStops(
+        Array.from(nodes, (node) => {
+          const box = node.getBoundingClientRect();
+          return Math.min(100, ((box.top + box.height / 2 - top) / height) * 100);
+        }),
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="how-we-work" className="shell py-17 sm:py-24">
@@ -91,22 +131,22 @@ export function Journey() {
         </p>
       </SectionHeading>
 
-      <div className="relative">
+      <div ref={section} className="relative">
         <ol ref={trail} className="relative">
-          {/* The track (Stone) and its fill (Blue), driven by scroll. */}
+          {/* The track (Stone) and its fill (Blue to Lilac to Coral), driven by scroll. */}
           <span
             aria-hidden="true"
-            className="absolute inset-y-0 left-[11px] w-px bg-stone"
+            className="absolute inset-y-0 left-[10px] w-[3px] rounded-full bg-stone"
           />
           <m.span
             aria-hidden="true"
-            style={{ scaleY: scrollYProgress }}
-            className="absolute inset-y-0 left-[10px] w-[3px] origin-top rounded-full bg-brand"
+            style={{ clipPath, backgroundImage: trailGradient(stops) }}
+            className="absolute inset-y-0 left-[8.5px] w-[6px]"
           />
 
           {journey.map((step, index) => (
             <li key={step.label} className="relative pb-20 pl-11 sm:pb-28 sm:pl-16">
-              <Node />
+              <Node color={colors[index]} />
               <div
                 className={
                   step.art
@@ -115,7 +155,7 @@ export function Journey() {
                 }
               >
                 <Reveal className="max-w-120">
-                  <StepLabel index={index} label={step.label} />
+                  <p className="mb-4 eyebrow">{step.label}</p>
                   <h3 className="mb-4 font-bold heading-36pt text-[28px] leading-[1.15] sm:text-[34px]">
                     {step.title}
                   </h3>
@@ -138,9 +178,7 @@ export function Journey() {
                       >
                         <JourneyArt name={path.art} />
                         <div className="p-6 pt-2 sm:p-7.5 sm:pt-2">
-                          <p className="mb-3 text-[13px] font-medium uppercase">
-                            {path.label}
-                          </p>
+                          <p className="mb-3 eyebrow">{path.label}</p>
                           <h4 className="mb-3 text-xl font-bold heading-36pt">
                             {path.title}
                           </h4>
@@ -157,9 +195,9 @@ export function Journey() {
 
         {/* The end of the trail: where every project lands. */}
         <div className="relative pl-11 sm:pl-16">
-          <Node final />
+          <Node color={colors[nodeCount - 1]} final />
           <Reveal className="max-w-200">
-            <StepLabel index={journey.length} label="People" />
+            <p className="mb-4 eyebrow">People</p>
             <p className="font-bold heading-36pt text-[38px] leading-[1.08] sm:text-[clamp(44px,5vw,68px)]">
               We still believe <em>in humans.</em>
             </p>
