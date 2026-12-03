@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
+import { Reveal } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
+import { TeamCard } from "@/components/team-card";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/lib/content";
 import { team } from "@/lib/team";
@@ -23,31 +24,11 @@ export default function TeamPage() {
         intro="Researchers, engineers and a few people who make sure the researchers and engineers talk to clients. When you work with GoatAI, you work directly with the people who build it."
       />
 
-      <section className="shell grid gap-x-6 gap-y-12 pb-17 sm:grid-cols-2 sm:pb-24 md:grid-cols-3">
+      <section className="shell grid gap-4 pb-17 sm:grid-cols-2 sm:gap-6 sm:pb-24 lg:grid-cols-3">
         {team.map((member, index) => (
-          <article key={`${member.role}-${index}`}>
-            <div className="relative aspect-4/5 overflow-hidden rounded-[20px] bg-lilac">
-              {member.image ? (
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  sizes="(min-width: 900px) 400px, 100vw"
-                  className="object-cover"
-                />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 m-auto size-1/2 bg-foreground/15 mask-[url(/brand/goatai-pictogram.svg)] mask-contain mask-center mask-no-repeat"
-                />
-              )}
-            </div>
-            <h2 className="mt-4.5 font-bold heading-36pt text-[26px] leading-[1.2]">
-              {member.name}
-            </h2>
-            <p className="mt-1 text-sm font-medium">{member.role}</p>
-            <p className="mt-2.5 leading-normal">{member.bio}</p>
-          </article>
+          <Reveal key={`${member.role}-${index}`} index={index % 3}>
+            <TeamCard member={member} />
+          </Reveal>
         ))}
       </section>
 
