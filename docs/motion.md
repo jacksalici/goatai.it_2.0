@@ -28,7 +28,7 @@ Source: [src/components/motion.tsx](../src/components/motion.tsx)
 - `SectionHeading`: title block, then the side content.
 - `PageHeader`: title, then intro.
 - Press wordmarks and Journal cards, each in sequence.
-- The home page Journey: text and illustration cards, plus the scroll-driven trail and looping illustrations (see [Journey](journey.md)).
+- The home page Journey: text and illustration cards, plus the scroll-driven trail and the illustrations it scrubs (see [Journey](journey.md)).
 
 ## Do / Don't
 

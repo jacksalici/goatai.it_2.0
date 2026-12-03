@@ -1,22 +1,23 @@
 "use client";
 
-import { type Transition, useReducedMotion } from "motion/react";
+import { type MotionValue, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 
 /**
- * Small looping illustrations for the "How we work" trail, drawn with the dot
- * motif of the dot field. Each one plays only while it is on screen ("on") and
- * rests on a still composition ("off") off screen and with reduced motion.
+ * Small illustrations for the "How we work" trail, drawn with the dot motif of
+ * the dot field. They don't loop: each is scrubbed by scroll, through a
+ * `progress` from 0 (the trail reaches the card's top) to 1 (it leaves the
+ * card's bottom), the same stretch over which the trail draws the card's
+ * border. Progress 1 is the finished picture, also shown with reduced motion.
  *
- * Every loop starts from its still composition, so nothing jumps when it begins
- * to play: elements that repeat in a stream (rings, parts on a line) start part
- * way through their cycle (a negative delay) instead of waiting their turn.
- *
- * Colors: Ink and Stone, Blue as the lead accent, Coral and Lilac in small,
- * meaningful touches.
+ * Colors: Ink and Stone, with Coral as the only accent, so the illustrations
+ * stand apart from the Tech Blue trail round them.
  */
 
 export type JourneyArtName = "listen" | "prove" | "adapt" | "invent" | "scale";
+
+type Progress = { progress: MotionValue<number> };
+type Point = { x: number; y: number };
 
 const W = 240;
 const H = 150;
@@ -28,21 +29,9 @@ const grid = Array.from({ length: 11 * 7 }, (_, i) => ({
   y: 15 + Math.floor(i / 11) * GAP,
 }));
 
-function loop(duration: number, extra: Transition = {}): Transition {
-  return { duration, repeat: Infinity, ...extra };
-}
-
 function Frame({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
   return (
-    <m.svg
-      viewBox={`0 0 ${W} ${H}`}
-      aria-hidden="true"
-      className="block h-auto w-full"
-      initial="off"
-      whileInView={reduce ? undefined : "on"}
-      viewport={{ amount: 0.4 }}
-    >
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" className="block h-auto w-full">
       {grid.map((dot) => (
         <circle
           key={`${dot.x}-${dot.y}`}
@@ -53,173 +42,131 @@ function Frame({ children }: { children: React.ReactNode }) {
         />
       ))}
       {children}
-    </m.svg>
+    </svg>
   );
 }
 
-/** Listen: Blue rings spread from a single point, like a voice being heard. */
-const RINGS = 3;
-const RING_CYCLE = 3.6;
-const RING_FROM = 6;
-const RING_TO = 68;
+/** Listen: Coral rings spread one after the other from a single point, like a voice being heard. */
+const RINGS = [
+  { from: 0.1, to: 0.5, r: 24, opacity: 1 },
+  { from: 0.3, to: 0.7, r: 44, opacity: 0.6 },
+  { from: 0.5, to: 0.9, r: 64, opacity: 0.3 },
+];
 
-function Listen() {
+function Ring({ ring, progress }: { ring: (typeof RINGS)[number] } & Progress) {
+  const r = useTransform(progress, [ring.from, ring.to], [4, ring.r]);
+  // Invisible until it starts, then fades to its resting strength as it grows.
+  const strokeOpacity = useTransform(
+    progress,
+    [ring.from, ring.from + 0.01, ring.to],
+    [0, 1, ring.opacity],
+  );
+  return (
+    <m.circle
+      cx={120}
+      cy={75}
+      r={r}
+      strokeOpacity={strokeOpacity}
+      fill="none"
+      strokeWidth={1}
+      className="stroke-coral"
+    />
+  );
+}
+
+function Listen({ progress }: Progress) {
   return (
     <Frame>
-      {Array.from({ length: RINGS }, (_, i) => {
-        // Each ring is a third of a cycle ahead of the next, from the first frame.
-        const phase = i / RINGS;
-        return (
-          <m.circle
-            key={i}
-            cx={120}
-            cy={75}
-            fill="none"
-            strokeWidth={1}
-            className="stroke-brand"
-            variants={{
-              off: {
-                r: RING_FROM + (RING_TO - RING_FROM) * phase,
-                strokeOpacity: 1 - phase,
-              },
-              on: {
-                r: [RING_FROM, RING_TO],
-                // strokeOpacity, not opacity: Motion hands opacity to the browser's
-                // animation engine, which drifts from the JS-driven radius under a
-                // negative delay and flashed the outer ring at full strength.
-                strokeOpacity: [1, 0],
-                transition: loop(RING_CYCLE, {
-                  ease: "linear",
-                  delay: -phase * RING_CYCLE,
-                }),
-              },
-            }}
-          />
-        );
-      })}
+      {RINGS.map((ring) => (
+        <Ring key={ring.r} ring={ring} progress={progress} />
+      ))}
       <circle cx={120} cy={75} r={4} className="fill-ink" />
     </Frame>
   );
 }
 
-/**
- * Prove: a rising Coral signal fades, then lights up again point by point,
- * left to right. The cycle starts and ends on the lit signal, which is also
- * the still picture.
- */
-const PROVE_CYCLE = 5;
-const LIGHT_FROM = 0.25;
-const LIGHT_TO = 0.75;
+/** Prove: a rising Coral signal lights up point by point, left to right. */
 const signal = [115, 115, 95, 95, 75, 75, 55, 55, 35].map((y, i) => ({
   x: 40 + i * GAP,
   y,
 }));
 
-function Prove() {
+function SignalDot({ index, progress }: { index: number } & Progress) {
+  const at = 0.1 + (0.75 * index) / (signal.length - 1);
+  // Pops slightly past its size, then settles.
+  const r = useTransform(progress, [at, at + 0.04, at + 0.08], [0, 4, 3]);
+  return (
+    <m.circle cx={signal[index].x} cy={signal[index].y} r={r} className="fill-coral" />
+  );
+}
+
+function Prove({ progress }: Progress) {
   return (
     <Frame>
-      {signal.map((dot, i) => {
-        const lit = LIGHT_FROM + ((LIGHT_TO - LIGHT_FROM) * i) / (signal.length - 1);
-        return (
-          <m.circle
-            key={dot.x}
-            cx={dot.x}
-            cy={dot.y}
-            r={3}
-            className="fill-coral"
-            variants={{
-              off: { opacity: 1 },
-              on: {
-                // Lit, fade out, dark until its turn, lit again.
-                opacity: [1, 1, 0, 0, 1, 1],
-                transition: loop(PROVE_CYCLE, {
-                  times: [0, 0.1, 0.2, lit, lit + 0.03, 1],
-                }),
-              },
-            }}
-          />
-        );
-      })}
+      {signal.map((dot, i) => (
+        <SignalDot key={dot.x} index={i} progress={progress} />
+      ))}
     </Frame>
   );
 }
 
-/** Adapt: parts ride a line through a camera and all come out checked (Blue). */
-const ITEMS = 4;
-const RIDE = 6;
-const RIDE_FROM = -20;
-const RIDE_TO = W + 20;
-/** The part is under the camera (x = 120) at this fraction of its ride. */
-const CHECKED_AT = (120 - RIDE_FROM) / (RIDE_TO - RIDE_FROM);
+/** Adapt: parts ride a line through a camera and come out checked (Coral). */
+const CAMERA_X = 120;
+const RIDE = 60;
+const parts = [-30, 30, 90, 150];
 
-function Adapt() {
+function Part({ start, progress }: { start: number } & Progress) {
+  const x = useTransform(progress, [0, 1], [start, start + RIDE]);
+  // Checked as it passes under the camera.
+  const fillOpacity = useTransform(x, [CAMERA_X - 4, CAMERA_X + 4], [0, 1]);
+  return (
+    <m.g style={{ x }}>
+      <rect x={-5} y={90} width={10} height={10} rx={2} className="fill-ink" />
+      <m.rect
+        x={-5}
+        y={90}
+        width={10}
+        height={10}
+        rx={2}
+        fillOpacity={fillOpacity}
+        className="fill-coral"
+      />
+    </m.g>
+  );
+}
+
+function Adapt({ progress }: Progress) {
   return (
     <Frame>
       <line x1={0} y1={101} x2={W} y2={101} strokeWidth={1} className="stroke-stone" />
-      {Array.from({ length: ITEMS }, (_, i) => {
-        // Parts are spread along the line from the first frame.
-        const phase = (i + 0.5) / ITEMS;
-        const timing = loop(RIDE, { delay: -phase * RIDE, ease: "linear" });
-        return (
-          <m.g
-            key={i}
-            variants={{
-              off: { x: RIDE_FROM + (RIDE_TO - RIDE_FROM) * phase },
-              on: { x: [RIDE_FROM, RIDE_TO], transition: timing },
-            }}
-          >
-            <rect x={-5} y={90} width={10} height={10} rx={2} className="fill-ink" />
-            <m.rect
-              x={-5}
-              y={90}
-              width={10}
-              height={10}
-              rx={2}
-              className="fill-brand"
-              variants={{
-                off: { fillOpacity: phase > CHECKED_AT ? 1 : 0 },
-                on: {
-                  // fillOpacity stays in the same JS loop as the ride (see Listen).
-                  fillOpacity: [0, 0, 1, 1],
-                  transition: {
-                    ...timing,
-                    times: [0, CHECKED_AT - 0.02, CHECKED_AT + 0.02, 1],
-                  },
-                },
-              }}
-            />
-          </m.g>
-        );
-      })}
+      {parts.map((start) => (
+        <Part key={start} start={start} progress={progress} />
+      ))}
       <path
         d="M100 84V76h8M132 76h8v8M140 108v8h-8M108 116h-8v-8"
         fill="none"
         strokeWidth={1.25}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="stroke-brand"
+        className="stroke-coral"
       />
     </Frame>
   );
 }
 
 /**
- * Invent: a new network wires itself up. The cycle starts on the finished
- * network (the still picture), which fades; then the input neurons appear and
- * the Lilac connections draw one after the other, each neuron popping in as the
- * first connection reaches it, and the finished network holds.
+ * Invent: a new network wires itself up. The input neurons appear, the Coral
+ * connections draw one after the other, and each neuron pops in as the first
+ * connection reaches it.
  */
-const INVENT_CYCLE = 4;
 const layers = [
   { x: 60, ys: [45, 75, 105] },
   { x: 120, ys: [30, 60, 90, 120] },
   { x: 180, ys: [60, 90] },
 ];
-const FADE_FROM = 0.05;
-const FADE_TO = 0.12;
-const DRAW_FROM = 0.18;
-const DRAW_TO = 0.72;
-const DRAW_LENGTH = 0.08;
+const DRAW_FROM = 0.1;
+const DRAW_TO = 0.85;
+const DRAW_LENGTH = 0.1;
 
 const edges = layers.slice(0, -1).flatMap((layer, l) =>
   layer.ys.flatMap((y1) =>
@@ -235,112 +182,80 @@ const edgeStart = (index: number) => DRAW_FROM + index * edgeStep;
 /** When each neuron appears: inputs first, the others when a connection first reaches them. */
 function neuronAt(x: number, y: number) {
   const first = edges.findIndex((edge) => edge.to.x === x && edge.to.y === y);
-  return first === -1 ? DRAW_FROM - 0.05 : edgeStart(first) + DRAW_LENGTH;
+  return first === -1 ? 0 : edgeStart(first) + DRAW_LENGTH;
 }
 
-function Invent() {
+function Edge({ index, progress }: { index: number } & Progress) {
+  const start = edgeStart(index);
+  const pathLength = useTransform(progress, [start, start + DRAW_LENGTH], [0, 1]);
+  // A zero-length path still shows its cap: hide it until it starts drawing.
+  const opacity = useTransform(pathLength, (value) => (value > 0 ? 1 : 0));
+  return (
+    <m.path
+      d={edges[index].d}
+      fill="none"
+      strokeWidth={1}
+      className="stroke-coral"
+      style={{ pathLength, opacity }}
+    />
+  );
+}
+
+function Neuron({ x, y, progress }: Point & Progress) {
+  const at = neuronAt(x, y);
+  // Pops slightly past its size, then settles.
+  const r = useTransform(progress, [at, at + 0.03, at + 0.06], [0, 4.5, 3.5]);
+  return <m.circle cx={x} cy={y} r={r} className="fill-ink" />;
+}
+
+function Invent({ progress }: Progress) {
   return (
     <Frame>
-      {edges.map((edge, index) => {
-        const start = edgeStart(index);
-        return (
-          <m.path
-            key={edge.d}
-            d={edge.d}
-            fill="none"
-            strokeWidth={1}
-            className="stroke-lilac"
-            variants={{
-              off: { pathLength: 1, opacity: 1 },
-              on: {
-                // Fades out, rewinds while invisible, then draws in its turn.
-                pathLength: [1, 1, 0, 0, 1, 1],
-                opacity: [1, 1, 0, 0, 1, 1],
-                transition: {
-                  pathLength: loop(INVENT_CYCLE, {
-                    times: [0, FADE_TO, FADE_TO + 0.01, start, start + DRAW_LENGTH, 1],
-                    ease: "easeOut",
-                  }),
-                  opacity: loop(INVENT_CYCLE, {
-                    times: [0, FADE_FROM, FADE_TO, FADE_TO + 0.02, FADE_TO + 0.03, 1],
-                  }),
-                },
-              },
-            }}
-          />
-        );
-      })}
+      {edges.map((edge, index) => (
+        <Edge key={edge.d} index={index} progress={progress} />
+      ))}
       {layers.flatMap((layer) =>
-        layer.ys.map((y) => {
-          const at = neuronAt(layer.x, y);
-          return (
-            <m.circle
-              key={`${layer.x}-${y}`}
-              cx={layer.x}
-              cy={y}
-              className="fill-ink"
-              variants={{
-                off: { r: 3.5 },
-                on: {
-                  // Shrinks away with the fade, then pops slightly past its size and settles.
-                  r: [3.5, 3.5, 0, 0, 4.5, 3.5, 3.5],
-                  transition: loop(INVENT_CYCLE, {
-                    times: [0, FADE_FROM, FADE_TO, at, at + 0.03, at + 0.06, 1],
-                  }),
-                },
-              }}
-            />
-          );
-        }),
+        layer.ys.map((y) => (
+          <Neuron key={`${layer.x}-${y}`} x={layer.x} y={y} progress={progress} />
+        )),
       )}
     </Frame>
   );
 }
 
-/** Scale: from one working prototype (Blue) to every slot of the grid, a few of them Lilac and Coral. */
+/** Scale: from one working prototype (Coral), the grid fills out ring by ring, a few more dots Coral. */
 const ORIGIN = { x: 120, y: 75 };
 const FAR = Math.hypot(100, 60);
-const accents: Record<string, string> = {
-  "60-35": "fill-lilac",
-  "200-55": "fill-lilac",
-  "180-115": "fill-lilac",
-  "160-35": "fill-coral",
-  "80-115": "fill-coral",
-};
+/** Dots that come out Coral, like the prototype. */
+const accents = new Set(["60-35", "200-55", "180-115", "160-35", "80-115"]);
 
-function Scale() {
+function ScaleDot({ x, y, progress }: Point & Progress) {
+  const at = 0.05 + (0.75 * Math.hypot(x - ORIGIN.x, y - ORIGIN.y)) / FAR;
+  const r = useTransform(progress, [at, at + 0.08], [0, 2.2]);
+  return (
+    <m.circle
+      cx={x}
+      cy={y}
+      r={r}
+      className={accents.has(`${x}-${y}`) ? "fill-coral" : "fill-ink"}
+    />
+  );
+}
+
+function Scale({ progress }: Progress) {
   return (
     <Frame>
       {grid
         .filter((dot) => dot.x !== ORIGIN.x || dot.y !== ORIGIN.y)
-        .map((dot) => {
-          const at =
-            0.08 + (0.5 * Math.hypot(dot.x - ORIGIN.x, dot.y - ORIGIN.y)) / FAR;
-          return (
-            <m.circle
-              key={`${dot.x}-${dot.y}`}
-              cx={dot.x}
-              cy={dot.y}
-              className={accents[`${dot.x}-${dot.y}`] ?? "fill-ink"}
-              variants={{
-                off: { r: 2.2 },
-                on: {
-                  // Starts full (the still picture), empties, then fills out from the origin.
-                  r: [2.2, 2.2, 0, 0, 2.2, 2.2],
-                  transition: loop(4, {
-                    times: [0, 0.04, 0.1, at + 0.1, at + 0.16, 1],
-                  }),
-                },
-              }}
-            />
-          );
-        })}
-      <circle cx={ORIGIN.x} cy={ORIGIN.y} r={3.5} className="fill-brand" />
+        .map((dot) => (
+          <ScaleDot key={`${dot.x}-${dot.y}`} x={dot.x} y={dot.y} progress={progress} />
+        ))}
+      <circle cx={ORIGIN.x} cy={ORIGIN.y} r={3.5} className="fill-coral" />
     </Frame>
   );
 }
 
-const arts: Record<JourneyArtName, () => React.ReactNode> = {
+const arts: Record<JourneyArtName, (props: Progress) => React.ReactNode> = {
   listen: Listen,
   prove: Prove,
   adapt: Adapt,
@@ -348,7 +263,13 @@ const arts: Record<JourneyArtName, () => React.ReactNode> = {
   scale: Scale,
 };
 
-export function JourneyArt({ name }: { name: JourneyArtName }) {
+export function JourneyArt({
+  name,
+  progress,
+}: {
+  name: JourneyArtName;
+  progress: MotionValue<number>;
+}) {
   const Art = arts[name];
-  return <Art />;
+  return <Art progress={progress} />;
 }
