@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2b2b26" />
+    <title>GoatAI — Under construction</title>
+    <meta
+      name="description"
+      content="The GoatAI website is under construction. Our services are running as usual — write to info@goatai.it."
+    />
+    <link
+      rel="preload"
+      href="assets/goat-maintenance.svg"
+      as="image"
+      type="image/svg+xml"
+    />
+    <style>
+      :root {
+        --ink: #2b2b26;
+        --slate: #565650;
+        --stone: #dedccf;
+        --sand: #f3f3ec;
+        --paper: #fdfdfb;
+
+        --serif:
+          "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+          serif;
+        --sans:
+          ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, sans-serif;
+
+        --page: 68rem;
+        --radius: 14px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Thin construction tape across the top */
+      body::before {
+        content: "";
+        display: block;
+        height: 6px;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--stone) 0 10px,
+          var(--ink) 10px 20px
+        );
+        opacity: 0.9;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--slate);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.22em;
+        transition:
+          text-decoration-color 0.2s,
+          color 0.2s;
+      }
+      a:hover {
+        text-decoration-color: currentColor;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--stone);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: calc(var(--page) + 3rem);
+        margin: 0 auto;
+        padding-inline: 1.5rem;
+      }
+
+      /* ---------- Header ---------- */
+      header {
+        padding-block: 1.5rem;
+      }
+      .logo {
+        display: inline-block;
+        line-height: 0;
+      }
+      .logo img {
+        height: 2rem;
+        width: auto;
+      }
+
+      /* ---------- Main ---------- */
+      main {
+        flex: 1;
+        display: grid;
+        align-items: center;
+        align-content: center;
+        gap: clamp(2rem, 5vw, 5rem);
+        padding-block: clamp(1rem, 4vh, 3rem) 3rem;
+        text-align: center;
+      }
+
+      .hero {
+        margin: 0 auto;
+        width: min(100%, 14rem, 32vh);
+      }
+      .hero img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 203.12 / 380.7;
+        animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes settle {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .content {
+        max-width: 34rem;
+        margin: 0 auto;
+      }
+
+      h1 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.25rem, 1.3rem + 3.6vw, 3.75rem);
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        margin: 0 0 1.25rem;
+        text-wrap: balance;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--stone);
+      }
+
+      .lede {
+        font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+        line-height: 1.55;
+        color: var(--sand);
+        margin: 0 0 2rem;
+        text-wrap: pretty;
+      }
+
+      /* ---------- Countdown ---------- */
+      .countdown {
+        margin: 0 0 1.5rem;
+      }
+      .countdown-label {
+        display: block;
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--stone);
+        margin-bottom: 0.6rem;
+      }
+      .timer {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .timer li {
+        border: 1px solid var(--slate);
+        border-radius: var(--radius);
+        padding: 0.75rem 0.25rem 0.6rem;
+        text-align: center;
+      }
+      .timer .num {
+        display: block;
+        font-family: var(--serif);
+        font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+        line-height: 1;
+        font-variant-numeric: tabular-nums lining-nums;
+        color: var(--paper);
+      }
+      .timer .unit {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--stone);
+      }
+      .countdown-done {
+        font-family: var(--serif);
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      /* ---------- Notice + contact ---------- */
+      .notice {
+        display: flex;
+        gap: 0.85rem;
+        align-items: flex-start;
+        text-align: left;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.25rem;
+        margin: 0 0 1.5rem;
+      }
+      .notice svg {
+        flex: none;
+        margin-top: 0.2rem;
+      }
+      .notice p {
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+      }
+      .notice strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0.1rem;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        text-align: left;
+      }
+      @media (min-width: 34rem) {
+        .contact {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .card {
+        display: block;
+        border: 1px solid var(--slate);
+        border-radius: var(--radius);
+        padding: 1rem 1.25rem 1.1rem;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          background-color 0.2s;
+      }
+      .card:hover {
+        border-color: var(--stone);
+        background: rgba(253, 253, 251, 0.04);
+      }
+      .card .label {
+        display: block;
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--stone);
+        margin-bottom: 0.35rem;
+      }
+      .card .value {
+        display: block;
+        font-family: var(--serif);
+        font-size: 1.25rem;
+        line-height: 1.25;
+        color: var(--paper);
+      }
+      .card .hint {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--stone);
+        margin-top: 0.3rem;
+      }
+      .card .arrow {
+        display: inline-block;
+        transition: transform 0.2s;
+      }
+      .card:hover .arrow {
+        transform: translateX(3px);
+      }
+
+      /* ---------- Desktop: two columns ---------- */
+      @media (min-width: 56rem) {
+        main {
+          grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          text-align: left;
+        }
+        .hero {
+          width: min(100%, 22rem, 62vh);
+        }
+        .content {
+          margin: 0;
+          max-width: 36rem;
+        }
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        padding-block: 0 2rem;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 2rem;
+        border-top: 1px solid var(--slate);
+        padding-top: 1.25rem;
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        color: var(--stone);
+      }
+      .footnote {
+        margin: 0;
+      }
+      .footnote .mark {
+        color: var(--paper);
+        margin-right: 0.35rem;
+      }
+      .copyright {
+        margin: 0;
+        opacity: 0.7;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="logo" href="/" aria-label="GoatAI home">
+        <img src="assets/logo.svg" width="178" height="50" alt="GoatAI" />
+      </a>
+    </header>
+
+    <main class="wrap">
+      <figure class="hero">
+        <img
+          src="assets/goat-maintenance.svg"
+          width="203"
+          height="381"
+          alt="Drawing of a goat in a hard hat sitting on a stool, sipping coffee while working on a laptop."
+        />
+      </figure>
+
+      <div class="content">
+        <h1>Oops! The website is <em>under construction.</em></h1>
+
+        <p class="lede">
+          Your favourite goats are rebuilding their paddock*. We’ll open the gate again
+          as soon as we’ve digested the Christmas lunch.
+        </p>
+
+        <section class="countdown" aria-labelledby="countdown-label">
+          <span class="countdown-label" id="countdown-label"
+            >Back on
+            <time id="target-date" datetime="2027-01-02T00:00:00+01:00"
+              >2 January 2027</time
+            ></span
+          >
+          <ul class="timer" id="timer" aria-live="off">
+            <li>
+              <span class="num" data-unit="days">--</span><span class="unit">Days</span>
+            </li>
+            <li>
+              <span class="num" data-unit="hours">--</span
+              ><span class="unit">Hours</span>
+            </li>
+            <li>
+              <span class="num" data-unit="minutes">--</span
+              ><span class="unit">Min</span>
+            </li>
+            <li>
+              <span class="num" data-unit="seconds">--</span
+              ><span class="unit">Sec</span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="notice" role="note">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle
+              cx="10"
+              cy="10"
+              r="9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M6 10.3l2.6 2.6L14.2 7.4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <p>
+            <strong>Business as usual.</strong>
+            Only the website is offline. Our services, projects and support carry on
+            without interruption.
+          </p>
+        </div>
+
+        <div class="contact">
+          <a class="card" href="mailto:info@goatai.it">
+            <span class="label">Write to us</span>
+            <span class="value"
+              >info@goatai.it&nbsp;<span class="arrow" aria-hidden="true">→</span></span
+            >
+            <span class="hint">Any question, any time.</span>
+          </a>
+          <a
+            class="card"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Via+dell%27Abate+11%2C+Modena"
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="label">Visit us</span>
+            <span class="value"
+              >Via dell’Abate 11, Modena&nbsp;<span class="arrow" aria-hidden="true"
+                >→</span
+              ></span
+            >
+            <span class="hint">The coffee is on us.</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <div class="footer-inner">
+        <p class="footnote">
+          <span class="mark">*</span>No goats were harmed (or employed) in this rebuild.
+          All work is done by caffeine-fuelled developers.
+        </p>
+        <p class="copyright">© <span id="year">2026</span> GoatAI · Modena</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Reopening date: edit the datetime attribute of #target-date (Europe/Rome, UTC+1 in winter).
+        var target = new Date(
+          document.getElementById("target-date").getAttribute("datetime"),
+        ).getTime();
+        var timer = document.getElementById("timer");
+        var els = {};
+        timer.querySelectorAll("[data-unit]").forEach(function (el) {
+          els[el.dataset.unit] = el;
+        });
+        var pad = function (n) {
+          return String(n).padStart(2, "0");
+        };
+        var id;
+
+        function tick() {
+          var diff = target - Date.now();
+          if (diff <= 0) {
+            clearInterval(id);
+            var done = document.createElement("p");
+            done.className = "countdown-done";
+            done.textContent = "Any moment now. Refresh and cross your hooves.";
+            timer.replaceWith(done);
+            return;
+          }
+          var s = Math.floor(diff / 1000);
+          els.days.textContent = Math.floor(s / 86400);
+          els.hours.textContent = pad(Math.floor((s % 86400) / 3600));
+          els.minutes.textContent = pad(Math.floor((s % 3600) / 60));
+          els.seconds.textContent = pad(s % 60);
+        }
+
+        tick();
+        id = setInterval(tick, 1000);
+      })();
+    </script>
+  </body>
+</html>
