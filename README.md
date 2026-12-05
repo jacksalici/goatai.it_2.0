@@ -1,10 +1,11 @@
-# GoatAI website
+# GoatAI website — maintenance branch
+
+This branch serves only the "under construction" page while the 2.0 site is built on `main`. It is deploy-only: never merge it into `main`. See [docs/maintenance-page.md](docs/maintenance-page.md).
 
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router) + React + TypeScript
-- [Tailwind CSS v4](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com) components, [Lucide](https://lucide.dev) icons
+- Fonts from [Fontsource](https://fontsource.org) packages (Poppins, Newsreader)
 - [`bun fmt`](https://bun.com/docs/format) for formatting
 
 ## Getting started
@@ -20,13 +21,12 @@ bun run check  # format check and type check (bun fmt + tsc)
 ## Structure
 
 ```
-docs/                # design and component docs (start at docs/index.md)
-src/app/colors.css   # color palette — edit to re-theme the site
-src/app/globals.css  # Tailwind setup, fonts, breakpoints
-src/app/layout.tsx   # shared header + footer
-src/app/page.tsx     # home
-src/app/*/page.tsx   # about, team, contact, research, blog, case-studies
-src/components/      # page sections + shadcn/ui primitives in ui/
-src/lib/content.ts   # nav, footer, journey steps, contact details
-src/lib/*.ts         # posts, case studies, research, team (placeholder copy)
+docs/                         # docs (start at docs/index.md)
+next.config.ts                # redirects every other path to /
+public/assets/                # logo and goat drawing
+src/app/layout.tsx            # metadata and font imports
+src/app/page.tsx              # the maintenance page, reopening date
+src/app/globals.css           # all styles
+src/app/icon.svg              # favicon (apple-icon.png: home-screen icon)
+src/components/countdown.tsx  # countdown to the reopening date
 ```

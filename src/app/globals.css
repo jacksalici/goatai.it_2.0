@@ -1,206 +1,333 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "./colors.css";
+/* Maintenance page styles. Fonts come from the @fontsource imports in layout.tsx. */
 
-@custom-variant dark (&:is(.dark *));
+:root {
+  --ink: #2b2b26;
+  --slate: #565650;
+  --stone: #dedccf;
+  --sand: #f3f3ec;
+  --paper: #fdfdfb;
 
-@theme inline {
-  --breakpoint-sm: 37.5rem; /* 600px */
-  --breakpoint-md: 56.25rem; /* 900px */
+  --serif:
+    "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, serif;
+  --sans:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 
-  --font-sans: var(--font-dm-sans), sans-serif;
-  --font-serif: var(--font-newsreader), serif;
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-subtle-foreground: var(--subtle-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-brand: var(--brand);
-  --color-highlight: var(--highlight);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --color-ink: var(--ink);
-  --color-stone: var(--stone);
-  --color-paper: var(--paper);
-  --color-sand: var(--sand);
-  --color-blue: var(--blue);
-  --color-coral: var(--coral);
-  --color-lilac: var(--lilac);
-  --color-yellow: var(--yellow);
+  --page: 68rem;
+  --radius: 14px;
 }
 
-@utility shell {
-  width: min(100% - 28px, 1200px);
-  margin-inline: auto;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
 
-  @variant sm {
-    width: min(100% - 36px, 1200px);
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Thin construction tape across the top */
+body::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--stone) 0 10px,
+    var(--ink) 10px 20px
+  );
+  opacity: 0.9;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--slate);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition:
+    text-decoration-color 0.2s,
+    color 0.2s;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+a:focus-visible {
+  outline: 2px solid var(--stone);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page) + 3rem);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+/* ---------- Header ---------- */
+header {
+  padding-block: 1rem;
+}
+.logo {
+  display: inline-block;
+  line-height: 0;
+}
+.logo img {
+  height: 1.75rem;
+  width: auto;
+}
+
+/* ---------- Main ---------- */
+main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  align-content: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(0.5rem, 2vh, 1.5rem) 1.5rem;
+  text-align: center;
+}
+
+.hero {
+  margin: 0 auto;
+  width: min(100%, 14rem, 32vh);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 329.96 / 606.78;
+  animation: settle 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-  @variant md {
-    width: min(100% - 48px, 1200px);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/*
- * Aurora glow — the brandbook's "on Ink" version of the aurora gradient:
- * a soft lilac/blue core with a coral lobe. Use on Ink surfaces only,
- * behind headlines, never behind small text. Move it with --glow-x / --glow-y.
- */
-@utility aurora-glow {
-  background-image:
-    radial-gradient(
-      ellipse 20% 34% at calc(var(--glow-x, 50%) + 13%) calc(var(--glow-y, 40%) + 14%),
-      color-mix(in oklab, var(--coral) 55%, transparent),
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 34% 52% at var(--glow-x, 50%) var(--glow-y, 40%),
-      color-mix(in oklab, var(--lilac) 70%, transparent),
-      color-mix(in oklab, var(--blue) 30%, transparent) 50%,
-      transparent 100%
-    );
-  background-repeat: no-repeat;
+.content {
+  max-width: 34rem;
+  margin: 0 auto;
 }
 
-/*
- * Aurora orbs — the circular variant of the aurora glow: a large lilac
- * orb with a smaller coral orb down and to its right, no blue. Use on Ink
- * surfaces only, behind headlines. Move it with --glow-x / --glow-y (the
- * lilac centre); the coral orb follows.
- */
-@utility aurora-orbs {
-  background-image:
-    radial-gradient(
-      circle min(240px, 34vw) at calc(var(--glow-x, 50%) + 24%)
-        calc(var(--glow-y, 40%) + 16%),
-      color-mix(in oklab, var(--coral) 55%, transparent),
-      transparent 100%
-    ),
-    radial-gradient(
-      circle min(440px, 62vw) at var(--glow-x, 50%) var(--glow-y, 40%),
-      color-mix(in oklab, var(--lilac) 60%, transparent),
-      transparent 100%
-    );
-  background-repeat: no-repeat;
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+h1 em {
+  font-style: italic;
+  color: var(--stone);
 }
 
-/*
- * Focus ring — a two-tone ring with no accent: an Ink outline around a thin
- * Paper band. On Paper and Sand the Ink outline carries it (14:1, 12.8:1); on
- * Ink surfaces the Paper band does, so one ring works everywhere and passes the
- * 3:1 WCAG asks of focus indicators.
- */
-@utility focus-ring {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--paper);
+.lede {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--sand);
+  margin: 0 0 1.5rem;
+  text-wrap: pretty;
 }
 
-/*
- * Halo — the hover state of interactive cards: the card stays Sand and
- * glows with accent 1 (Tech Blue, --brand), a tight bright rim plus a wide
- * soft bloom, instead of a dark drop shadow. No offset: light, not depth.
- */
-@utility halo {
-  box-shadow:
-    0 0 16px -2px color-mix(in oklab, var(--brand) 70%, transparent),
-    0 0 64px 4px color-mix(in oklab, var(--brand) 55%, transparent);
+/* ---------- Countdown ---------- */
+.countdown {
+  margin: 0 0 1.25rem;
 }
-
-/*
- * Headings at a fixed optical size: DM Sans's display cut (opsz 36, of 9–40),
- * whatever the font size. Every other text is pinned to opsz 14 on body. No font-family
- * here: it is inherited, and the serif press names must keep theirs.
- */
-@utility heading-36pt {
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 36;
-}
-
-/*
- * Eyebrow — the small label above a section title or a step: the only
- * tracked text on the site (a constant 0.1em) and the only text in the lighter
- * --eyebrow grey (5.3:1 on Paper, 4.9:1 on Sand), so it steps back behind the
- * title it introduces.
- */
-@utility eyebrow {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
+.countdown-label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--eyebrow);
+  color: var(--stone);
+  margin-bottom: 0.5rem;
+}
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.timer li {
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.25rem 0.5rem;
+  text-align: center;
+}
+.timer .num {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--paper);
+}
+.timer .unit {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.countdown-done {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  margin: 0;
 }
 
-@layer base {
-  * {
-    @apply border-border;
+/* ---------- Notice + contact ---------- */
+.notice {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  text-align: left;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.25rem;
+}
+.notice svg {
+  flex: none;
+  margin-top: 0.2rem;
+}
+.notice p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.notice strong {
+  display: block;
+  font-size: 0.9375rem;
+  margin-bottom: 0.1rem;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  text-align: left;
+}
+@media (min-width: 34rem) {
+  .contact {
+    grid-template-columns: 1fr 1fr;
   }
-  :focus-visible {
-    @apply focus-ring;
-  }
+}
+.card {
+  display: block;
+  border: 1px solid var(--slate);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.1rem 0.95rem;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.card:hover {
+  border-color: var(--stone);
+  background: rgba(253, 253, 251, 0.04);
+}
+.card .label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 0.3rem;
+}
+.card .value {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: var(--paper);
+}
+.card .hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--stone);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Desktop: two columns ---------- */
+@media (min-width: 56rem) {
+  /* Scale everything with the viewport height so the page fits without scrolling */
   html {
-    @apply scroll-smooth motion-reduce:scroll-auto;
+    font-size: clamp(13px, 2.15vh, 16px);
   }
-  body {
-    @apply min-w-80 bg-background font-sans text-foreground antialiased;
-    /* The served font's own default is opsz 9: pin text to 14, the cut used before the axis was loaded. */
-    font-optical-sizing: none;
-    font-variation-settings: "opsz" 14;
+  main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    text-align: left;
   }
-  /* Selection is a Highlight mark behind the text (Ink on Highlight: 13.3:1). */
-  ::selection {
-    background-color: var(--highlight);
-    color: var(--ink);
+  .hero {
+    width: min(100%, 20rem, 40vh);
   }
-  /* Newsreader Italic is the accent voice: one phrase, never a paragraph. */
-  /*
-   * Always 1.1x the surrounding DM Sans, to match x-heights: Newsreader
-   * Italic's is 0.4505 em, DM Sans's 0.4960 em at opsz 36 (headings) and
-   * 0.5035 em at opsz 14 (text), i.e. ratios of 1.10 and 1.12.
-   */
-  em {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 1.1em;
+  .content {
+    margin: 0;
+    max-width: 36rem;
   }
-  /* h2s stay in a single font: the accent is reserved for h1 titles. */
-  h2 em {
-    font: inherit;
-  }
-  button:not(:disabled) {
-    @apply cursor-pointer;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding-block: 0 1.5rem;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  border-top: 1px solid var(--slate);
+  padding-top: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--stone);
+}
+.footnote {
+  margin: 0;
+}
+.footnote .mark {
+  color: var(--paper);
+  margin-right: 0.35rem;
+}
+.copyright {
+  margin: 0;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
