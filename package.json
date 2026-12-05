@@ -3,7 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
+    "fonts": "mkdir -p public/assets/fonts && cp node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2 node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2 node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2 node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2 public/assets/fonts/",
+    "predev": "bun run fonts",
     "dev": "next dev",
+    "prebuild": "bun run fonts",
     "build": "next build",
     "start": "next start",
     "format": "bun fmt",
@@ -11,6 +14,8 @@
     "check": "bun fmt --check && bun run typecheck"
   },
   "dependencies": {
+    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",

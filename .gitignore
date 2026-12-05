@@ -11,3 +11,6 @@ next-env.d.ts
 # Avatar sources: only the compressed .webp / .webm in public/avatars are shipped
 public/avatars/*.png
 public/avatars/*.mp4
+
+# Maintenance page fonts: copied from @fontsource packages by `bun run fonts`
+public/assets/fonts/
